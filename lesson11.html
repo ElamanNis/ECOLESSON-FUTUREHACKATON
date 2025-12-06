@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Урок 11: ДНК — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:linear-gradient(180deg,#fff,#f7f7ff);padding:20px}.container{max-width:900px;margin:0 auto;background:#fff;padding:26px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.06)}h1{color:#3b2f8f}h2{color:#5547a8;margin-top:18px}p{line-height:1.7;color:#333}.img{height:180px;background:#f4f2ff;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#a99ff0;margin:12px 0}.test{margin-top:18px;background:#f7f6ff;padding:16px;border-radius:10px}.btn{padding:10px 14px;border-radius:8px;border:none;background:#5547a8;color:#fff;cursor:pointer}.back{background:#ddd;color:#333}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧬 Урок 11: ДНК</h1>
+    <p>ДНК хранит генетическую информацию всех живых организмов. Разберём её структуру, репликацию и роль в наследственности и изменчивости.</p>
+    <div class="img">Модель ДНК (placeholder)</div>
+    <h2>1. Структура молекулы</h2>
+    <p>Двойная спираль из нуклеотидов: аденин (А), тимин (Т), гуанин (G), цитозин (C). А- Т, G- C — принцип комплементарности.</p>
+    <h2>2. Репликация</h2>
+    <p>Процесс удвоения ДНК перед делением клетки. Важные ферменты: ДНК-полимераза, хеликаза. Высокая точность, но возможны мутации.</p>
+    <h2>3. Генетика и мутации</h2>
+    <p>Мутации — источник изменчивости: некоторые вредны, некоторые нейтральны, некоторые — полезны для адаптации.</p>
+
+    <div class="test">
+      <h3>Тест</h3>
+      <form id="f">
+        <div>1. Какие основания комплементарны аденину?<br>
+          <label><input type="radio" name="q1" value="a"> Тимин</label><br>
+          <label><input type="radio" name="q1" value="b"> Гуанин</label><br>
+          <label><input type="radio" name="q1" value="c"> Цитозин</label>
+        </div>
+        <div style="margin-top:8px">2. Что такое мутация?<br>
+          <label><input type="radio" name="q2" value="a"> Неправильный белок</label><br>
+          <label><input type="radio" name="q2" value="b"> Изменение в ДНК</label><br>
+          <label><input type="radio" name="q2" value="c"> Процесс деления</label>
+        </div>
+        <div style="margin-top:8px">3. Какая роль ДНК?<br>
+          <label><input type="radio" name="q3" value="a"> Хранит генетическую информацию</label><br>
+          <label><input type="radio" name="q3" value="b"> Переносит кислород</label><br>
+          <label><input type="radio" name="q3" value="c"> Вырабатывает энергию</label>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px"><button type="button" class="btn back" onclick="goBack()">← Назад</button><button type="submit" class="btn">Проверить</button></div>
+      </form>
+      <div id="out" style="margin-top:12px;display:none"></div>
+    </div>
+  </div>
+<script src="idb.js"></script>
+<script>
+  const ans={q1:'a',q2:'b',q3:'a'};
+  document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();let s=0;Object.keys(ans).forEach(k=>{const v=document.querySelector(`input[name="${k}"]:checked`);if(v&&v.value===ans[k])s++});const p=Math.round(s/3*100);const out=document.getElementById('out');out.style.display='block';out.innerText=`Результат: ${p}%`;localStorage.setItem('lesson11_score',p);await ECO_IDB.putScore('lesson11',p);});
+  function goBack(){window.location.href='lessons.html'}
+</script>
+</body>
+</html>

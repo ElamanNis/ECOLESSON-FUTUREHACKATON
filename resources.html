@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ресурсы — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:#f8fff9;padding:18px}.wrap{max-width:1100px;margin:0 auto;background:#fff;padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.04)}h1{color:#0a6b55}.list{margin-top:12px}article{padding:12px;border-bottom:1px solid #eef6ef}.meta{color:#6b7b6b;font-size:13px}</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Ресурсы и материалы (симуляция масштабного каталога)</h1>
+    <p class="meta">Более 200 материалов: статьи, кейсы, методички, презентации (демо-список).</p>
+    <div class="list" id="list"></div>
+  </div>
+  <script>
+    const list=document.getElementById('list');let items=[];for(let i=1;i<=60;i++){items.push({title:`Статья ${i}: Охрана биоразнообразия`,desc:`Короткое описание материала ${i}. Рекомендации, задания и ссылки.`})}
+    items.forEach(it=>{const a=document.createElement('article');a.innerHTML=`<h3>${it.title}</h3><p>${it.desc}</p><div class="meta">Скачать: <a href="#" onclick="download('${it.title}')">PDF</a></div>`;list.appendChild(a)});
+    function download(name){const txt=`PDF placeholder for ${name}`;const b=new Blob([txt],{type:'application/pdf'});const url=URL.createObjectURL(b);const a=document.createElement('a');a.href=url;a.download=name+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Урок 7: Пищеварение — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:linear-gradient(180deg,#fff,#fff7f0);padding:20px}.container{max-width:900px;margin:0 auto;background:#fff;padding:26px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.06)}h1{color:#8b4b08}h2{color:#c46a10;margin-top:18px}p{line-height:1.7;color:#333}.section{margin-top:12px}.img{height:180px;background:#fff1e6;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#d49a5a;margin:12px 0}.test{margin-top:18px;background:#fff8f0;padding:16px;border-radius:10px}.btn{padding:10px 14px;border-radius:8px;border:none;background:#c46a10;color:#fff;cursor:pointer}.back{background:#ddd;color:#333}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧬 Урок 7: Пищеварение</h1>
+    <p>Пищеварительная система — ключ к получению энергии и строительных материалов. Разберём этапы переваривания и роль органов.</p>
+    <div class="img">Схема пищеварения (placeholder)</div>
+    <h2>1. Этапы пищеварения</h2>
+    <p class="section">Наружное и внутреннее переваривание, механическое измельчение, химическое расщепление макромолекул, всасывание в кровь и кишечник.</p>
+    <h2>2. Органы</h2>
+    <p class="section">Рот, желудок, тонкая и толстая кишка, печень и поджелудочная железа — их функции и взаимодействие.</p>
+    <h2>3. Питание и экология</h2>
+    <p class="section">Рационы животных влияют на экосистемы: травоядные изменяют растительность, хищники контролируют популяции.</p>
+    <div class="test">
+      <h3>Тест</h3>
+      <form id="f">
+        <div>1. Где происходит основное всасывание питательных веществ?<br>
+          <label><input type="radio" name="q1" value="a"> В желудке</label><br>
+          <label><input type="radio" name="q1" value="b"> В тонком кишечнике</label><br>
+          <label><input type="radio" name="q1" value="c"> В ротовой полости</label>
+        </div>
+        <div style="margin-top:8px">2. Какую роль выполняет печень?<br>
+          <label><input type="radio" name="q2" value="a"> Производит пищу</label><br>
+          <label><input type="radio" name="q2" value="b"> Участвует в обмене веществ и детоксикации</label><br>
+          <label><input type="radio" name="q2" value="c"> Контролирует дыхание</label>
+        </div>
+        <div style="margin-top:8px">3. Что такое перистальтика?<br>
+          <label><input type="radio" name="q3" value="a"> Мышечные волны, продвигающие пищу</label><br>
+          <label><input type="radio" name="q3" value="b"> Секреция ферментов</label><br>
+          <label><input type="radio" name="q3" value="c"> Процесс ферментации</label>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px"><button type="button" class="btn back" onclick="goBack()">← Назад</button><button type="submit" class="btn">Проверить</button></div>
+      </form>
+      <div id="out" style="margin-top:12px;display:none"></div>
+    </div>
+  </div>
+<script src="idb.js"></script>
+<script>
+  const ans={q1:'b',q2:'b',q3:'a'};
+  document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();let s=0;Object.keys(ans).forEach(k=>{const v=document.querySelector(`input[name="${k}"]:checked`);if(v&&v.value===ans[k])s++});const p=Math.round(s/3*100);const o=document.getElementById('out');o.style.display='block';o.innerText=`Результат: ${p}%`;localStorage.setItem('lesson7_score',p);await ECO_IDB.putScore('lesson7',p);});
+  function goBack(){window.location.href='lessons.html'}
+</script>
+</body>
+</html>

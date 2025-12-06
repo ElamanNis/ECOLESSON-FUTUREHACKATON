@@ -1,0 +1,9 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'>
+  <rect width='100%' height='100%' fill='#f8fafb' rx='8' />
+  <g transform='translate(10,10)'>
+    <ellipse cx='90' cy='55' rx='70' ry='45' fill='#fff' stroke='#0a7a5c' stroke-width='3'/>
+    <circle cx='70' cy='50' r='10' fill='#ffd27f' stroke='#ffb14d' stroke-width='2'/>
+    <rect x='100' y='40' width='40' height='20' rx='6' fill='#cfe8d6' stroke='#0aa07a'/> 
+    <text x='10' y='10' font-size='10' fill='#666'>Схема клетки (плейсхолдер)</text>
+  </g>
+</svg>

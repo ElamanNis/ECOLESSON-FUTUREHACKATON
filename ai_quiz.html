@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Викторина — ECOLESSON</title>
+  <style>
+    body{font-family:Segoe UI,Arial;background:#f4fbff;padding:20px}
+    .card{max-width:900px;margin:0 auto;background:#fff;padding:22px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+    h1{color:#0b67a3}
+    .lang{float:right}
+    .question{margin-top:18px}
+    .options{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .btn{margin-top:18px;padding:10px 14px;border-radius:8px;border:none;background:#0b67a3;color:#fff;cursor:pointer}
+    .meta{color:#5b6b7b;font-size:13px;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between"><h1>ИИ-Викторина (симуляция)</h1><div class="lang"><select id="langSelect"><option value="ru">Русский</option><option value="kz">Қазақша</option></select></div></div>
+    <p class="meta">Адаптивная логика: система подстраивает сложность по результатам (симуляция).</p>
+    <div id="qaArea"></div>
+    <button class="btn" id="nextBtn">Начать</button>
+    <p class="meta">Прогресс сохранится локально.</p>
+  </div>
+
+  <script src="idb.js"></script>
+  <script>
+    let data=[];let idx=0;let correct=0;let difficulty=1;const langEl=document.getElementById('langSelect');const qaArea=document.getElementById('qaArea');const nextBtn=document.getElementById('nextBtn');
+    async function loadQA(){try{const res=await fetch('offline_qa.json');data=await res.json();shuffle(data)}catch(e){console.warn('QA load failed',e)} }
+    function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+    function render(){qaArea.innerHTML='';const item=data[idx % data.length];if(!item) return;const l=langEl.value;const q=(l==='ru'?item.q: item.kz_q);const a=(l==='ru'?item.a: item.kz_a);const html=`<div class="question"><strong>Вопрос:</strong><p>${q}</p><div class="options"><label><input type="radio" name="ans" value="1"> ${a}</label><label><input type="radio" name="ans" value="0"> Другой ответ (симуляция)</label></div></div>`;qaArea.innerHTML=html}
+    nextBtn.addEventListener('click',async ()=>{if(nextBtn.dataset.state!=='ask'){ // старт
+        await loadQA();nextBtn.dataset.state='ask';nextBtn.textContent='Ответить';render();return}
+      // проверка
+      const sel=document.querySelector('input[name="ans"]:checked');if(!sel){alert('Выберите ответ');return}const val=sel.value; if(val==='1'){correct++;difficulty=Math.min(3,difficulty+1)}else{difficulty=Math.max(1,difficulty-1)}idx++; if(idx>=5){const p=Math.round(correct/5*100);alert('Результат: '+p+'%');await ECO_IDB.putScore('ai_quiz_progress',{score:p,attempts:idx,difficulty});nextBtn.textContent='Начать заново';nextBtn.dataset.state='start';idx=0;correct=0;difficulty=1;qaArea.innerHTML='';}else{render();}
+    });
+    // переключатель языка перерисовывает
+    langEl.addEventListener('change',()=>{if(nextBtn.dataset.state==='ask')render()});
+  </script>
+</body>
+</html>

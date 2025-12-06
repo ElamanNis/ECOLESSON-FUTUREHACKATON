@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Урок 15: Эволюция — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:linear-gradient(180deg,#fff,#fff6f7);padding:20px}.container{max-width:900px;margin:0 auto;background:#fff;padding:26px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.06)}h1{color:#8a2b3a}h2{color:#b03a50;margin-top:18px}p{line-height:1.7;color:#333}.img{height:180px;background:#fff0f2;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#e09aa8;margin:12px 0}.test{margin-top:18px;background:#fff6f7;padding:16px;border-radius:10px}.btn{padding:10px 14px;border-radius:8px;border:none;background:#b03a50;color:#fff;cursor:pointer}.back{background:#ddd;color:#333}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔬 Урок 15: Эволюция</h1>
+    <p>Эволюция объясняет происхождение и разнообразие жизни через механизмы естественного отбора, мутации и дрейфа генов.</p>
+    <div class="img">Эволюция (placeholder)</div>
+    <h2>1. Основы теории</h2>
+    <p>Естественный отбор приводит к увеличению частоты благоприятных признаков. Мутации и генетический дрейф — источники изменчивости.</p>
+    <h2>2. Долгосрочные процессы</h2>
+    <p>Специализация, дивергенция и образование новых видов через изоляцию и адаптацию к местным условиям.</p>
+    <h2>3. Применение в охране</h2>
+    <p>Понимание эволюционных процессов помогает сохранять генетическое разнообразие и планировать восстановление популяций.</p>
+
+    <div class="test">
+      <h3>Тест</h3>
+      <form id="f">
+        <div>1. Что лежит в основе естественного отбора?<br>
+          <label><input type="radio" name="q1" value="a"> Случайные события</label><br>
+          <label><input type="radio" name="q1" value="b"> Выживание и размножение наиболее приспособленных</label><br>
+          <label><input type="radio" name="q1" value="c"> Изменение климата</label>
+        </div>
+        <div style="margin-top:8px">2. Что такое мутация?<br>
+          <label><input type="radio" name="q2" value="a"> Вид изменения климата</label><br>
+          <label><input type="radio" name="q2" value="b"> Изменение в генетическом материале</label><br>
+          <label><input type="radio" name="q2" value="c"> Тип поведения</label>
+        </div>
+        <div style="margin-top:8px">3. Почему важно генетическое разнообразие?<br>
+          <label><input type="radio" name="q3" value="a"> Оно даёт устойчивость популяции к изменениям</label><br>
+          <label><input type="radio" name="q3" value="b"> Оно уменьшает шансы на выживание</label><br>
+          <label><input type="radio" name="q3" value="c"> Оно не важно</label>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px"><button type="button" class="btn back" onclick="goBack()">← Назад</button><button type="submit" class="btn">Проверить</button></div>
+      </form>
+      <div id="out" style="margin-top:12px;display:none"></div>
+    </div>
+  </div>
+<script src="idb.js"></script>
+<script>
+  const ans={q1:'b',q2:'b',q3:'a'};
+  document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();let s=0;Object.keys(ans).forEach(k=>{const v=document.querySelector(`input[name="${k}"]:checked`);if(v&&v.value===ans[k])s++});const p=Math.round(s/3*100);const out=document.getElementById('out');out.style.display='block';out.innerText=`Результат: ${p}%`;localStorage.setItem('lesson15_score',p);await ECO_IDB.putScore('lesson15',p);});
+  function goBack(){window.location.href='lessons.html'}
+</script>
+</body>
+</html>

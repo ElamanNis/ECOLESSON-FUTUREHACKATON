@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ECOLESSON — Платформа</title>
+  <style>
+    body{font-family:Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#e6f7ff,#ffffff);min-height:100vh;margin:0;padding:30px}
+    .wrap{max-width:1100px;margin:0 auto;background:#fff;border-radius:12px;padding:28px;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+    h1{color:#1a3e66;margin-bottom:6px}
+    p.lead{color:#3b5a78;margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .card{background:#f8fbff;border:1px solid #e1f0ff;padding:18px;border-radius:10px}
+    .card h3{margin:0 0 10px 0;color:#0b67a3}
+    .small{font-size:13px;color:#556677}
+    a.btn{display:inline-block;margin-top:12px;padding:10px 14px;background:#0b67a3;color:#fff;border-radius:8px;text-decoration:none}
+    .big-list{margin-top:20px}
+    ul{list-style:disc;margin-left:20px}
+    footer{margin-top:24px;color:#6b7b8c;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ECOLESSON — Платформа (симуляция масштабного сайта)</h1>
+    <p class="lead">Здесь собраны демонстрационные разделы: практические задания, AR/VR-модели, адаптивные викторины, миссии с фото, рейтинг и многое другое. Всё работает локально и в офлайн-режиме (симуляция).</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>1. Практические задания</h3>
+        <p class="small">Упражнения и проекты по охране заповедников и национальных парков.</p>
+        <a class="btn" href="lessons.html">Открыть задания</a>
+      </div>
+
+      <div class="card">
+        <h3>2. AR / VR модели</h3>
+        <p class="small">3D-статические модели и ссылки для скачивания. QR-доступ даже офлайн.</p>
+        <a class="btn" href="ar_vr.html">Посмотреть модели</a>
+      </div>
+
+      <div class="card">
+        <h3>3. ИИ-викторины</h3>
+        <p class="small">Адаптивная викторина (симуляция): подстраивается под знания ученика. Поддержка RU/KZ офлайн.</p>
+        <a class="btn" href="ai_quiz.html">Запустить викторину</a>
+      </div>
+
+      <div class="card">
+        <h3>4. Миссии «Эко-Герой»</h3>
+        <p class="small">Выполняй миссии, делай фото, получай баллы и значки.</p>
+        <a class="btn" href="missions.html">Миссии</a>
+      </div>
+
+      <div class="card">
+        <h3>5. Рейтинг и прогресс</h3>
+        <p class="small">Очки, уровни, значки и мини-игры — отображаются в профиле.</p>
+        <a class="btn" href="profile.html">Мой профиль</a>
+      </div>
+
+      <div class="card">
+        <h3>6. Оффлайн-помощник</h3>
+        <p class="small">20 офлайн Q&A + GPT-поддержка при наличии интернета.</p>
+        <a class="btn" href="offline_chat.html">Открыть чат</a>
+      </div>
+
+      <div class="card">
+        <h3>7. Значки и достижения</h3>
+        <p class="small">Посмотри коллекцию значков и прогресс учеников.</p>
+        <a class="btn" href="badges.html">Мои значки</a>
+      </div>
+
+      <div class="card">
+        <h3>8. QR / 3D доступ</h3>
+        <p class="small">Сгенерируй QR для офлайн-доступа к 3D-моделям и материалам.</p>
+        <a class="btn" href="qr.html">Генератор QR</a>
+      </div>
+
+    </div>
+
+    <div class="big-list">
+      <h3>Много материалов</h3>
+      <p class="small">В демонстрации доступно более 200 страниц теории, практик и тестов (симуляция). Навигация показывает масштаб платформы.</p>
+      <ul>
+        <li>Учебные планы по классам 7–11</li>
+        <li>Практические кейсы по охране заповедников</li>
+        <li>Интерактивные задания и мини-игры</li>
+      </ul>
+    </div>
+
+    <footer>Для работы офлайн убедитесь, что вы предварительно открыли страницу и сайт зарегистрировал Service Worker (автоматически при первом заходе).</footer>
+  </div>
+  <script>
+    if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>console.log('SW registration failed'))}
+  </script>
+</body>
+</html>

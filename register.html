@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Регистрация — ECOLESSON</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial;background:linear-gradient(135deg,#0a7a5c,#004d38);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+.container{background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-width:500px;width:100%;padding:3rem;animation:slideUp 0.6s ease-out}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+h1{color:#0a7a5c;font-size:2rem;margin-bottom:0.5rem;text-align:center}
+.subtitle{color:#666;text-align:center;margin-bottom:2rem;font-size:0.95rem}
+.form-group{margin-bottom:1.5rem}
+label{display:block;margin-bottom:0.5rem;color:#333;font-weight:600;font-size:0.9rem}
+input[type="text"],input[type="email"],input[type="password"]{width:100%;padding:0.9rem 1rem;border:2px solid #e0e0e0;border-radius:8px;font-size:1rem;transition:all 0.3s;font-family:inherit}
+input:focus{outline:none;border-color:#0a7a5c;box-shadow:0 0 0 3px rgba(10,122,92,0.1)}
+.grade-options{display:grid;grid-template-columns:repeat(5,1fr);gap:0.7rem;margin-top:0.5rem}
+.grade-radio{display:none}
+.grade-label{padding:1rem;text-align:center;border:2px solid #e0e0e0;border-radius:8px;cursor:pointer;transition:all 0.3s;font-weight:600;color:#666}
+.grade-radio:checked+.grade-label{background:linear-gradient(135deg,#0a7a5c,#00a882);color:#fff;border-color:#0a7a5c}
+.grade-label:hover{border-color:#0a7a5c}
+.progress-wrapper{margin-bottom:2rem}
+.progress-label{display:flex;justify-content:space-between;margin-bottom:0.5rem;color:#666;font-size:0.85rem}
+.progress-bar{background:#e0e0e0;height:8px;border-radius:4px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,#0a7a5c,#00a882);height:100%;width:40%;transition:width 0.3s}
+.btn{width:100%;padding:1rem;border:none;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.3s;margin-top:1rem}
+.btn-primary{background:linear-gradient(135deg,#0a7a5c,#00a882);color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(10,122,92,0.3)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{opacity:0.7;cursor:not-allowed;transform:none}
+.notice{background:#f0fff8;padding:1rem;border-radius:8px;color:#0a7a5c;font-size:0.9rem;margin-top:1.5rem;border-left:4px solid #0a7a5c}
+.error{color:#ff6b6b;font-size:0.85rem;margin-top:0.3rem;display:none}
+</style>
+</head>
+<body>
+<a href="index.html" style="position: fixed; top: 20px; right: 20px; background: #0a7a5c; color: white; padding: 0.7rem 1.2rem; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.3s; z-index: 10;">← Назад</a>
+<div class="container">
+<h1>🌍 ECOLESSON</h1>
+<p class="subtitle">Создайте аккаунт и начните обучение</p>
+
+<form id="registerForm">
+<div class="form-group">
+<label for="firstName">Имя</label>
+<input type="text" id="firstName" required placeholder="Например, Айнур">
+</div>
+
+<div class="form-group">
+<label for="lastName">Фамилия</label>
+<input type="text" id="lastName" required placeholder="Например, Абдулин">
+</div>
+
+<div class="form-group">
+<label for="email">Электронная почта</label>
+<input type="email" id="email" required placeholder="your@email.com">
+</div>
+
+<div class="form-group">
+<label for="password">Пароль</label>
+<input type="password" id="password" required placeholder="Минимум 6 символов">
+</div>
+
+<div class="form-group">
+<label>Выберите ваш класс</label>
+<div class="grade-options">
+<input type="radio" id="grade7" name="grade" value="7" class="grade-radio" required>
+<label for="grade7" class="grade-label">7</label>
+
+<input type="radio" id="grade8" name="grade" value="8" class="grade-radio">
+<label for="grade8" class="grade-label">8</label>
+
+<input type="radio" id="grade9" name="grade" value="9" class="grade-radio">
+<label for="grade9" class="grade-label">9</label>
+
+<input type="radio" id="grade10" name="grade" value="10" class="grade-radio">
+<label for="grade10" class="grade-label">10</label>
+
+<input type="radio" id="grade11" name="grade" value="11" class="grade-radio">
+<label for="grade11" class="grade-label">11</label>
+</div>
+</div>
+
+<div class="progress-wrapper">
+<div class="progress-label">
+<span>Регистрация завершена</span>
+<span id="progressText">40%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+</div>
+
+<button type="submit" class="btn btn-primary">Создать аккаунт →</button>
+<div class="error" id="errorMsg"></div>
+
+<div class="notice">
+✓ Ваши данные хранятся полностью локально на устройстве. Никуда не отправляются.
+</div>
+</form>
+</div>
+
+<script>
+const form=document.getElementById('registerForm');
+const progressFill=document.getElementById('progressFill');
+const progressText=document.getElementById('progressText');
+const errorMsg=document.getElementById('errorMsg');
+
+function updateProgress(){
+const firstName=document.getElementById('firstName').value;
+const lastName=document.getElementById('lastName').value;
+const email=document.getElementById('email').value;
+const password=document.getElementById('password').value;
+const grade=document.querySelector('input[name="grade"]:checked');
+let filled=0;
+if(firstName)filled++;
+if(lastName)filled++;
+if(email&&email.includes('@'))filled++;
+if(password&&password.length>=6)filled++;
+if(grade)filled++;
+const pct=Math.round((filled/5)*100);
+progressFill.style.width=pct+'%';
+progressText.innerText=pct+'%';
+}
+
+document.getElementById('firstName').addEventListener('input',updateProgress);
+document.getElementById('lastName').addEventListener('input',updateProgress);
+document.getElementById('email').addEventListener('input',updateProgress);
+document.getElementById('password').addEventListener('input',updateProgress);
+document.querySelectorAll('input[name="grade"]').forEach(r=>r.addEventListener('change',updateProgress));
+
+form.addEventListener('submit',async e=>{
+e.preventDefault();
+errorMsg.style.display='none';
+
+const firstName=document.getElementById('firstName').value.trim();
+const lastName=document.getElementById('lastName').value.trim();
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+const gradeRadio=document.querySelector('input[name="grade"]:checked');
+
+if(!firstName||!lastName){errorMsg.innerText='Введите имя и фамилию';errorMsg.style.display='block';return}
+if(!email.includes('@')){errorMsg.innerText='Введите корректный email';errorMsg.style.display='block';return}
+if(password.length<6){errorMsg.innerText='Пароль должен быть минимум 6 символов';errorMsg.style.display='block';return}
+if(!gradeRadio){errorMsg.innerText='Выберите класс';errorMsg.style.display='block';return}
+
+const user={firstName,lastName,email,password,grade:parseInt(gradeRadio.value)};
+// сохраняем в localStorage
+localStorage.setItem('user',JSON.stringify(user));
+// Для надёжности передаём временные данные несколькими способами:
+try{
+	window.name = JSON.stringify({__tempUser: user});
+}catch(e){/* ignore */}
+
+// Функция корректного base64-кодирования UTF-8 строки
+function b64EncodeUnicode(str) {
+	return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g,
+		function(match, p1) { return String.fromCharCode('0x' + p1); }));
+}
+
+const tempPayload = b64EncodeUnicode(JSON.stringify({__tempUser: user}));
+const btn=document.querySelector('.btn-primary');
+btn.innerText='✓ Готово! Загружаю...';
+btn.disabled=true;
+
+// Перенаправляем с hash-параметром, чтобы другие браузеры/режимы могли прочитать данные
+setTimeout(()=>{ window.location.href = 'lessons.html#tempUser=' + tempPayload; }, 500);
+});
+</script>
+</body>
+</html>

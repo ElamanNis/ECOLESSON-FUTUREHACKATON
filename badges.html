@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Значки — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:#fffaf0;padding:18px}.wrap{max-width:1000px;margin:0 auto;background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.05)}h1{color:#b25a00}.grid{display:flex;flex-wrap:wrap;gap:12px}.badge{width:180px;border-radius:12px;padding:12px;background:linear-gradient(180deg,#fff7e6,#fff3dc);border:1px solid #ffedd5;text-align:center}.small{color:#6b6b6b;font-size:13px;margin-top:6px}.btn{margin-top:12px;padding:8px 10px;border-radius:8px;border:none;background:#b25a00;color:#fff}</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Коллекция значков</h1>
+    <p class="small">Большая коллекция значков, доступных за задания: волонтёрство, миссии, викторины, мини-игры, проекты по заповедникам.</p>
+    <div class="grid" id="grid"></div>
+    <button class="btn" id="seedBtn">Добавить примеры значков</button>
+  </div>
+  <script src="idb.js"></script>
+  <script>
+    const grid=document.getElementById('grid');async function render(){grid.innerHTML='';const b=await ECO_IDB.listBadges();if(b.length===0)grid.innerHTML='<div class="small">Значков нет</div>';else b.forEach(x=>{const el=document.createElement('div');el.className='badge';el.innerHTML=`<div style="font-size:20px;">🏅</div><strong>${x.name}</strong><div class="small">${x.desc||''}</div>`;grid.appendChild(el)});}
+    document.getElementById('seedBtn').addEventListener('click',async ()=>{await ECO_IDB.addBadge({name:'Волонтёр',desc:'За участие в уборке'});await ECO_IDB.addBadge({name:'Исследователь',desc:'За проект о заповеднике'});await ECO_IDB.addBadge({name:'Эко-Герой',desc:'За миссии с фото'});render();});
+    render();
+  </script>
+</body>
+</html>

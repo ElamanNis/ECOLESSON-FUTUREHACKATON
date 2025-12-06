@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Урок 13: Экология — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:linear-gradient(180deg,#fff,#f0fff7);padding:20px}.container{max-width:900px;margin:0 auto;background:#fff;padding:26px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.06)}h1{color:#127a5b}h2{color:#119169;margin-top:18px}p{line-height:1.7;color:#333}.img{height:180px;background:#e6fff4;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#47b586;margin:12px 0}.test{margin-top:18px;background:#f0fff8;padding:16px;border-radius:10px}.btn{padding:10px 14px;border-radius:8px;border:none;background:#119169;color:#fff;cursor:pointer}.back{background:#ddd;color:#333}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌍 Урок 13: Экология</h1>
+    <p>Экология изучает взаимоотношения организмов друг с другом и с окружающей средой. Рассмотрим уровни экологии и влияние человека на экосистемы.</p>
+    <div class="img">Экосистема (placeholder)</div>
+    <h2>1. Уровни изучения</h2>
+    <p>Организм → популяция → сообщество → экосистема → биосфера. Каждый уровень имеет свои принципы и задачи исследования.</p>
+    <h2>2. Взаимосвязи</h2>
+    <p>Пищевые сети, симбиоз, конкуренция и хищничество — ключевые типы взаимодействия между видами.</p>
+    <h2>3. Влияние человека</h2>
+    <p>Урбанизация, сельское хозяйство, климатические изменения и загрязнение — главные факторы изменения экосистем. Методы восстановления включают восстановление местообитаний и охранные программы.</p>
+
+    <div class="test">
+      <h3>Тест</h3>
+      <form id="f">
+        <div>1. Какой уровень включает несколько видов, взаимодействующих между собой?<br>
+          <label><input type="radio" name="q1" value="a"> Популяция</label><br>
+          <label><input type="radio" name="q1" value="b"> Сообщество</label><br>
+          <label><input type="radio" name="q1" value="c"> Организм</label>
+        </div>
+        <div style="margin-top:8px">2. Что такое пищевая сеть?<br>
+          <label><input type="radio" name="q2" value="a"> Набор связанных пищевых цепей</label><br>
+          <label><input type="radio" name="q2" value="b"> Местообитание</label><br>
+          <label><input type="radio" name="q2" value="c"> Группа животных</label>
+        </div>
+        <div style="margin-top:8px">3. Какая мера помогает восстановлению среды обитания?<br>
+          <label><input type="radio" name="q3" value="a"> Вырубка лесов</label><br>
+          <label><input type="radio" name="q3" value="b"> Восстановление лесов</label><br>
+          <label><input type="radio" name="q3" value="c"> Загрязнение воды</label>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px"><button type="button" class="btn back" onclick="goBack()">← Назад</button><button type="submit" class="btn">Проверить</button></div>
+      </form>
+      <div id="out" style="margin-top:12px;display:none"></div>
+    </div>
+  </div>
+<script src="idb.js"></script>
+<script>
+  const ans={q1:'b',q2:'a',q3:'b'};
+  document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();let s=0;Object.keys(ans).forEach(k=>{const v=document.querySelector(`input[name="${k}"]:checked`);if(v&&v.value===ans[k])s++});const p=Math.round(s/3*100);const out=document.getElementById('out');out.style.display='block';out.innerText=`Результат: ${p}%`;localStorage.setItem('lesson13_score',p);await ECO_IDB.putScore('lesson13',p);});
+  function goBack(){window.location.href='lessons.html'}
+</script>
+</body>
+</html>

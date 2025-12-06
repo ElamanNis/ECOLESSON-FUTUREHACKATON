@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Миссии — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:#f6fffb;padding:18px}.card{max-width:900px;margin:0 auto;background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.05)}h1{color:#046a4a}.form-row{display:flex;gap:10px;align-items:center;margin-top:12px}.btn{padding:10px 12px;border-radius:8px;border:none;background:#046a4a;color:#fff;cursor:pointer}.preview{margin-top:12px;max-width:200px;border:1px solid #e8f3ef;padding:8px;border-radius:8px}</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Миссии «Эко-Герой»</h1>
+    <p>Выполни миссию, загрузив фото-подтверждение. Миссии проверяются симулировано: по загрузке — награда.</p>
+    <div>
+      <label>Описание миссии</label>
+      <input id="desc" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #ddd">
+    </div>
+    <div class="form-row">
+      <input id="photo" type="file" accept="image/*">
+      <button class="btn" id="submitBtn">Отправить миссию</button>
+      <button class="btn" id="showBtn" style="background:#ccc;color:#222">Показать миссии</button>
+    </div>
+    <img id="preview" class="preview" src="" alt="" style="display:none">
+    <div id="msg" style="margin-top:12px;color:#333"></div>
+  </div>
+
+  <script src="idb.js"></script>
+  <script>
+    const photoEl=document.getElementById('photo');const preview=document.getElementById('preview');const submitBtn=document.getElementById('submitBtn');const msg=document.getElementById('msg');const desc=document.getElementById('desc');const showBtn=document.getElementById('showBtn');
+    photoEl.addEventListener('change',()=>{const f=photoEl.files[0];if(!f) return;const r=new FileReader();r.onload=e=>{preview.src=e.target.result;preview.style.display='block'};r.readAsDataURL(f)});
+    submitBtn.addEventListener('click',async ()=>{const f=photoEl.files[0];if(!f){alert('Добавьте фото');return}const d=desc.value||'Без описания';const reader=new FileReader();reader.onload=async e=>{const dataURL=e.target.result;await ECO_IDB.savePhoto(dataURL);const id=await ECO_IDB.addMission({desc:d,photo:dataURL,verified:false}); // симуляция проверки
+      // награда: даём значок и очки
+      await ECO_IDB.addBadge({name:'Эко-Герой',desc:'Награда за выполнение миссии'});await ECO_IDB.putScore('points', (await ECO_IDB.getScore('points') ) || 0 + 50);
+      msg.innerText='Миссия отправлена. +50 очков, значок получен (симуляция).';photoEl.value='';preview.style.display='none';desc.value='';}
+    reader.readAsDataURL(f)});
+    showBtn.addEventListener('click',async ()=>{const list=await ECO_IDB.listMissions();if(!list.length){alert('Миссий нет');return}let s='Список миссий:\n';list.forEach(m=>s+=`#${m.id} ${m.desc} — ${m.created? new Date(m.created).toLocaleString():''}\n`);alert(s)});
+  </script>
+</body>
+</html>

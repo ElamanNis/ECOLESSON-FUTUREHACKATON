@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Урок 8: Дыхание — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:linear-gradient(180deg,#fff,#f3faff);padding:20px}.container{max-width:900px;margin:0 auto;background:#fff;padding:26px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.06)}h1{color:#0b5d8a}h2{color:#136fa8;margin-top:18px}p{line-height:1.7;color:#333}.img{height:180px;background:#eef9ff;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#7eaed7;margin:12px 0}.test{margin-top:18px;background:#f0f8ff;padding:16px;border-radius:10px}.btn{padding:10px 14px;border-radius:8px;border:none;background:#136fa8;color:#fff;cursor:pointer}.back{background:#ddd;color:#333}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>💨 Урок 8: Дыхание</h1>
+    <p>Дыхательная система обеспечивает обмен газов между организмом и внешней средой. Рассмотрим механизмы у разных групп организмов и влияние на экосистемы.</p>
+    <div class="img">Схема дыхательных органов (placeholder)</div>
+    <h2>1. Органы дыхания</h2>
+    <p>Рыбы используют жабры, наземные позвоночные — лёгкие, у насекомых — трахеи. Различия в строении связаны с условиями среды.</p>
+    <h2>2. Газообмен</h2>
+    <p>Газообмен — диффузия кислорода и углекислого газа через дыхательные поверхности. Эффективность зависит от площади и кровообращения.</p>
+    <h2>3. Влияние среды</h2>
+    <p>Качество воздуха и воды влияет на здоровье видов: загрязнение приводит к снижению численности и исчезновению видов.</p>
+
+    <div class="test">
+      <h3>Тест</h3>
+      <form id="form">
+        <div>1. У каких животных есть жабры?<br>
+          <label><input type="radio" name="q1" value="a"> У птиц</label><br>
+          <label><input type="radio" name="q1" value="b"> У рыб</label><br>
+          <label><input type="radio" name="q1" value="c"> У млекопитающих</label>
+        </div>
+        <div style="margin-top:8px">2. Что уменьшает эффективность газообмена?<br>
+          <label><input type="radio" name="q2" value="a"> Увеличение площади дыхательных поверхностей</label><br>
+          <label><input type="radio" name="q2" value="b"> Загрязнение воздуха</label><br>
+          <label><input type="radio" name="q2" value="c"> Хорошая вентиляция</label>
+        </div>
+        <div style="margin-top:8px">3. Как насекомые дышат?<br>
+          <label><input type="radio" name="q3" value="a"> Через трахеи</label><br>
+          <label><input type="radio" name="q3" value="b"> Через лёгкие</label><br>
+          <label><input type="radio" name="q3" value="c"> Через жабры</label>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px"><button type="button" class="btn back" onclick="goBack()">← Назад</button><button type="submit" class="btn">Проверить</button></div>
+      </form>
+      <div id="out" style="margin-top:12px;display:none"></div>
+    </div>
+  </div>
+<script src="idb.js"></script>
+<script>
+  const answers={q1:'b',q2:'b',q3:'a'};
+  document.getElementById('form').addEventListener('submit',async e=>{e.preventDefault();let s=0;Object.keys(answers).forEach(k=>{const v=document.querySelector(`input[name="${k}"]:checked`);if(v&&v.value===answers[k])s++});const p=Math.round(s/3*100);const out=document.getElementById('out');out.style.display='block';out.innerText=`Результат: ${p}%`;localStorage.setItem('lesson8_score',p);await ECO_IDB.putScore('lesson8',p);});
+  function goBack(){window.location.href='lessons.html'}
+</script>
+</body>
+</html>

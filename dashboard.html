@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Дашборд — ECOLESSON</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial;background:#f8fafb;color:#333}
+nav{background:linear-gradient(135deg,#0a7a5c,#00a882);color:#fff;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-weight:700;font-size:1.3rem}
+nav a{color:#fff;margin-left:1rem;text-decoration:none;transition:opacity 0.3s}
+nav a:hover{opacity:0.8}
+.container{max-width:1200px;margin:0 auto;padding:2rem}
+h1{color:#0a7a5c;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-bottom:3rem}
+.card{background:#fff;padding:2rem;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.08);border-top:4px solid #0a7a5c}
+.card h3{color:#0a7a5c;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
+.card-value{font-size:2.5rem;font-weight:800;color:#0a7a5c;margin:0.5rem 0}
+.card-label{color:#666;font-size:0.9rem}
+.progress-section{margin-top:1rem}
+.progress-bar{background:#e6f7f3;height:8px;border-radius:4px;margin-top:0.5rem}
+.progress-fill{background:linear-gradient(90deg,#0a7a5c,#00a882);height:100%;border-radius:4px;width:60%}
+.achievements{margin-top:2rem}
+.achievements h2{color:#0a7a5c;margin-bottom:1rem}
+.badges-grid{display:flex;flex-wrap:wrap;gap:1rem}
+.badge-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0.5rem}
+.badge-circle{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#ffed4e);display:flex;align-items:center;justify-content:center;font-size:2.5rem;box-shadow:0 4px 12px rgba(255,215,0,0.3)}
+.badge-name{font-weight:600;font-size:0.9rem;color:#333}
+.leaderboard{background:#fff;padding:2rem;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.08);margin-top:2rem}
+.leaderboard h2{color:#0a7a5c;margin-bottom:1.5rem}
+.leaderboard-row{display:flex;justify-content:space-between;align-items:center;padding:1rem;border-bottom:1px solid #e0e0e0}
+.leaderboard-row:hover{background:#f8fafb}
+.rank{font-weight:700;font-size:1.3rem;color:#0a7a5c;min-width:40px}
+.rank.gold{color:#ffd700}
+.rank.silver{color:#c0c0c0}
+.rank.bronze{color:#cd7f32}
+.name{flex:1;margin-left:1rem}
+.score{font-weight:700;color:#0a7a5c}
+footer{background:#0f1419;color:#aaa;padding:2rem;text-align:center;margin-top:2rem}
+@media(max-width:768px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-logo">🌍 ECOLESSON</div>
+<div>
+<a href="lessons.html">Уроки</a>
+<a href="profile.html">Профиль</a>
+<a href="blog.html">Блог</a>
+<a href="faq.html">FAQ</a>
+<a href="index.html">Главная</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>📊 Мой прогресс</h1>
+
+<div class="grid">
+<div class="card">
+<h3>📚 Пройдено уроков</h3>
+<div class="card-value" id="lessonsCompleted">0</div>
+<div class="card-label">из 16 всего</div>
+<div class="progress-section">
+<div class="progress-bar"><div class="progress-fill" id="lessonsFill" style="width:0%"></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>⭐ Средний балл</h3>
+<div class="card-value" id="averageScore">0%</div>
+<div class="card-label">Успеваемость</div>
+<div class="progress-section">
+<div class="progress-bar"><div class="progress-fill" id="scoreFill" style="width:0%"></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>🏆 Очки</h3>
+<div class="card-value" id="points">0</div>
+<div class="card-label">Всего заработано</div>
+</div>
+
+<div class="card">
+<h3>🎖️ Уровень</h3>
+<div class="card-value" id="level">1</div>
+<div class="card-label">Эко-герой</div>
+<div class="progress-section">
+<div class="progress-bar"><div class="progress-fill" id="levelFill" style="width:20%"></div></div>
+</div>
+</div>
+</div>
+
+<div class="achievements">
+<h2>🏅 Мои достижения</h2>
+<div class="badges-grid" id="badgesGrid">
+<div class="badge-item">
+<div class="badge-circle">👨‍🎓</div>
+<div class="badge-name">Новичок</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="leaderboard">
+<h2>🥇 Топ ученики</h2>
+<div id="leaderboardList">
+<div class="leaderboard-row">
+<span class="rank gold">🥇</span>
+<span class="name">Айнур (10 класс)</span>
+<span class="score">850 очк.</span>
+</div>
+<div class="leaderboard-row">
+<span class="rank silver">🥈</span>
+<span class="name">Болат (9 класс)</span>
+<span class="score">720 очк.</span>
+</div>
+<div class="leaderboard-row">
+<span class="rank bronze">🥉</span>
+<span class="name">Салима (11 класс)</span>
+<span class="score">680 очк.</span>
+</div>
+<div class="leaderboard-row">
+<span class="rank">4</span>
+<span class="name">Вы</span>
+<span class="score" id="yourScore">0 очк.</span>
+</div>
+</div>
+</div>
+</div>
+
+<footer>© 2024 ECOLESSON — Платформа экологического образования</footer>
+
+<script src="idb.js"></script>
+<script>
+async function load(){
+try{
+await ECO_IDB.migrateLocalStorage();
+
+// подсчёт пройденных уроков
+let completed=0;
+let totalScore=0;
+let count=0;
+for(let i=1;i<=16;i++){
+const score=await ECO_IDB.getScore('lesson'+i);
+if(score){completed++;totalScore+=score;count++}
+}
+
+const avgScore=count>0?Math.round(totalScore/count):0;
+document.getElementById('lessonsCompleted').innerText=completed;
+document.getElementById('lessonsFill').style.width=(completed/16)*100+'%';
+document.getElementById('averageScore').innerText=avgScore+'%';
+document.getElementById('scoreFill').style.width=avgScore+'%';
+
+// очки
+const points=await ECO_IDB.getScore('points')||0;
+document.getElementById('points').innerText=points;
+
+// уровень
+const level=Math.floor(points/100)+1;
+document.getElementById('level').innerText=level;
+document.getElementById('levelFill').style.width=Math.min(100,((points%100)/100)*100)+'%';
+
+// значки
+const badges=await ECO_IDB.listBadges();
+const badgesGrid=document.getElementById('badgesGrid');
+badgesGrid.innerHTML='';
+if(badges.length===0){
+badgesGrid.innerHTML='<div class="badge-item"><div class="badge-circle">👨‍🎓</div><div class="badge-name">Новичок</div></div>';
+}else{
+badges.forEach(b=>{
+const el=document.createElement('div');
+el.className='badge-item';
+el.innerHTML=`<div class="badge-circle">🏅</div><div class="badge-name">${b.name}</div>`;
+badgesGrid.appendChild(el);
+});
+}
+
+document.getElementById('yourScore').innerText=points+' очк.';
+}catch(e){console.warn(e)}
+}
+
+load();
+</script>
+</body>
+</html>

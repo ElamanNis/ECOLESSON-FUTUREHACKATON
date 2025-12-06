@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Уроки — ECOLESSON</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial;background:#f8fafb;margin:0;padding:0}
+nav{background:linear-gradient(135deg,#0a7a5c,#00a882);color:#fff;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-size:1.3rem;font-weight:700}
+nav a{color:#fff;text-decoration:none;margin-left:1rem}
+nav a:hover{opacity:0.8}
+.container{max-width:1200px;margin:0 auto;padding:2rem}
+h1{color:#0a7a5c;margin-bottom:0.5rem}
+.user-info{background:#fff;padding:1.5rem;border-radius:12px;margin-bottom:2rem;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.user-info p{color:#555;margin:0.3rem 0}
+.controls{display:flex;gap:1rem;align-items:center;margin-bottom:2rem;flex-wrap:wrap}
+#search{padding:0.75rem 1rem;border:1px solid #ddd;border-radius:8px;flex:1;min-width:250px}
+.filter-buttons{display:flex;gap:0.5rem;flex-wrap:wrap}
+.filter-btn{padding:0.5rem 1rem;border:1px solid #0a7a5c;background:#fff;color:#0a7a5c;border-radius:50px;cursor:pointer;transition:all 0.3s;font-weight:600}
+.filter-btn.active{background:#0a7a5c;color:#fff}
+.filter-btn:hover{background:#0a7a5c;color:#fff;transform:translateY(-2px)}
+.lessons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2rem;margin-top:2rem}
+.lesson-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.08);transition:all 0.3s;cursor:pointer}
+.lesson-card:hover{transform:translateY(-8px);box-shadow:0 12px 32px rgba(0,0,0,0.12)}
+.lesson-header{background:linear-gradient(135deg,#0a7a5c,#00a882);color:#fff;padding:1.5rem;text-align:center}
+.lesson-num{font-size:2rem;font-weight:800}
+.lesson-title{font-size:1.2rem;margin:0.5rem 0;font-weight:700}
+.lesson-grade{font-size:0.85rem;opacity:0.9}
+.lesson-body{padding:1.5rem}
+.lesson-desc{color:#666;margin-bottom:1rem;font-size:0.95rem}
+.progress-bar{background:#e6f7f3;height:6px;border-radius:3px;margin-bottom:1rem}
+.progress-fill{background:linear-gradient(90deg,#0a7a5c,#00a882);height:100%;border-radius:3px;width:0%}
+.lesson-score{color:#0a7a5c;font-weight:600;font-size:0.9rem;margin-bottom:1rem}
+.lesson-btn{background:linear-gradient(135deg,#0a7a5c,#00a882);color:#fff;border:none;padding:0.75rem 1.5rem;border-radius:8px;cursor:pointer;font-weight:600;transition:all 0.3s}
+.lesson-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(10,122,92,0.3)}
+.empty{text-align:center;padding:3rem;color:#999}
+footer{background:#0f1419;color:#aaa;padding:2rem;text-align:center;margin-top:2rem}
+@media(max-width:768px){
+.controls{flex-direction:column}
+#search{min-width:100%}
+.lessons-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-logo">🌍 ECOLESSON</div>
+<div>
+<a href="index.html">Главная</a>
+<a href="features.html">Возможности</a>
+<a href="blog.html">Блог</a>
+<a href="faq.html">FAQ</a>
+<a href="profile.html">Профиль</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>📚 Твои уроки</h1>
+<div class="user-info">
+<p><strong>Привет</strong>, <span id="userName">Гость</span>!</p>
+<p>Класс: <strong id="userGrade">—</strong></p>
+<p id="userMsg">Выбери уроки для своего класса и начни обучение.</p>
+</div>
+
+<div class="controls">
+<input id="search" type="text" placeholder="Поиск уроков...">
+<div class="filter-buttons">
+<button class="filter-btn active" onclick="filterByGrade(null)">Все</button>
+<button class="filter-btn" onclick="filterByGrade(7)">7 класс</button>
+<button class="filter-btn" onclick="filterByGrade(8)">8 класс</button>
+<button class="filter-btn" onclick="filterByGrade(9)">9 класс</button>
+<button class="filter-btn" onclick="filterByGrade(10)">10 класс</button>
+<button class="filter-btn" onclick="filterByGrade(11)">11 класс</button>
+</div>
+</div>
+
+<div class="lessons-grid" id="lessonsGrid"></div>
+</div>
+
+<footer>© 2024 ECOLESSON — Платформа экологического образования</footer>
+
+<script src="idb.js"></script>
+<script>
+const lessons={
+7:[
+{id:1,title:'Клетки',desc:'Строение клеток, прокариоты, эукариоты',icon:'🔬'},
+{id:2,title:'Ткани',desc:'Типы тканей и их функции',icon:'🧬'},
+{id:3,title:'Организмы',desc:'Уровни организации жизни',icon:'🌱'},
+{id:4,title:'Микроорганизмы',desc:'Бактерии, вирусы, грибы',icon:'🦠'},
+{id:5,title:'Животные',desc:'Классификация и адаптации',icon:'🦁'},
+{id:6,title:'Растения',desc:'Строение, фотосинтез, роль в природе',icon:'🌿'}
+],
+8:[
+{id:7,title:'Пищеварение',desc:'Органы и процессы пищеварения',icon:'🍽️'},
+{id:8,title:'Дыхание',desc:'Дыхательная система у разных организмов',icon:'💨'},
+{id:9,title:'Кровообращение',desc:'Сердце и сосуды',icon:'❤️'},
+{id:10,title:'Нервная система',desc:'Рефлексы и обучение',icon:'🧠'}
+],
+9:[
+{id:11,title:'ДНК',desc:'Структура молекулы и репликация',icon:'🧬'},
+{id:12,title:'Генетика',desc:'Законы наследования и мутации',icon:'🔬'}
+],
+10:[
+{id:13,title:'Экология',desc:'Уровни и взаимосвязи в природе',icon:'🌍'},
+{id:14,title:'Экосистемы',desc:'Энергия и циклы веществ',icon:'🌲'}
+],
+11:[
+{id:15,title:'Эволюция',desc:'Естественный отбор и адаптация',icon:'🔄'},
+{id:16,title:'Биоэтика',desc:'Моральные вопросы в биологии',icon:'⚖️'}
+]
+};
+
+let currentFilter=null;
+let allLessons=Object.values(lessons).flat();
+
+async function loadUser(){
+try{
+	// Попытаемся получить профиль из localStorage
+	let user = null;
+	try{ user = JSON.parse(localStorage.getItem('user')); }catch(e){ user = null }
+
+	// Если пользователь не найден в localStorage — возможно браузер
+	// не шарит localStorage между файловыми документами (file://).
+	// Попробуем получить временные данные из window.name, если они туда записаны.
+	if(!user){
+		// 1) Попробуем прочесть из window.name (если туда записали)
+		try{
+			const w = window.name && window.name.length ? JSON.parse(window.name) : null;
+			if(w && w.__tempUser){
+				user = w.__tempUser;
+				try{ localStorage.setItem('user', JSON.stringify(user)); }catch(e){}
+				try{ window.name = ''; }catch(e){}
+			}
+		}catch(e){ /* ignore parse errors */ }
+	}
+
+	// 2) Если всё ещё нет — попробуем прочитать из hash (lessons.html#tempUser=BASE64)
+	if(!user && window.location.hash){
+		try{
+			const hash = window.location.hash.replace(/^#/, '');
+			const params = new URLSearchParams(hash);
+			const tmp = params.get('tempUser');
+			if(tmp){
+				// base64 UTF-8 decode
+				const b64DecodeUnicode = (str) => decodeURIComponent(Array.prototype.map.call(atob(str), c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+				const parsed = JSON.parse(b64DecodeUnicode(tmp));
+				if(parsed && parsed.__tempUser){
+					user = parsed.__tempUser;
+					try{ localStorage.setItem('user', JSON.stringify(user)); }catch(e){}
+					// remove hash to avoid reprocessing
+					try{ history.replaceState(null, '', window.location.pathname + window.location.search); }catch(e){}
+				}
+			}
+		}catch(e){ /* ignore */ }
+	}
+
+	if(!user){ window.location.href='register.html'; return }
+	document.getElementById('userName').innerText = user.firstName||'Гость';
+	document.getElementById('userGrade').innerText = user.grade;
+
+	// Инициализация IndexedDB может выполняться в фоне (не блокируя UI)
+	if(typeof ECO_IDB !== 'undefined'){
+		ECO_IDB.migrateLocalStorage().catch(()=>{});
+	}
+}catch(e){console.warn(e)}
+}
+
+async function renderLessons(){
+const grid=document.getElementById('lessonsGrid');
+const search=document.getElementById('search').value.toLowerCase();
+let filtered=allLessons.filter(l=>{
+const matchSearch=l.title.toLowerCase().includes(search);
+const matchGrade=currentFilter===null||lessons[currentFilter].find(x=>x.id===l.id);
+return matchSearch&&matchGrade;
+});
+
+if(filtered.length===0){grid.innerHTML='<div class="empty">Уроки не найдены</div>';return}
+
+grid.innerHTML='';
+filtered.forEach(l=>{
+const gradeKey=Object.keys(lessons).find(g=>lessons[g].find(x=>x.id===l.id));
+const score=parseInt(localStorage.getItem('lesson'+l.id))||0;
+const el=document.createElement('div');
+el.className='lesson-card';
+el.onclick=()=>openLesson(l.id);
+el.innerHTML=`<div class="lesson-header">
+<div class="lesson-num">${l.icon}</div>
+<div class="lesson-title">${l.title}</div>
+<div class="lesson-grade">Класс ${gradeKey}</div>
+</div>
+<div class="lesson-body">
+<div class="lesson-desc">${l.desc}</div>
+${score>0?`<div class="progress-bar"><div class="progress-fill" style="width:${score}%"></div></div><div class="lesson-score">✓ Результат: ${score}%</div>`:''}
+<button class="lesson-btn">${score>0?'Повторить':'Начать'}  →</button>
+</div>
+</div>`;
+grid.appendChild(el);
+});
+}
+
+function filterByGrade(grade){
+currentFilter=grade;
+document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+event.target.classList.add('active');
+renderLessons();
+}
+
+function openLesson(id){window.location.href='lesson'+id+'.html'}
+
+document.getElementById('search').addEventListener('input',renderLessons);
+loadUser();
+renderLessons();
+</script>
+</body>
+</html>

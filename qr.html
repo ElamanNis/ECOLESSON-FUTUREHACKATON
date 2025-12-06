@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>QR & 3D bundles — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:#f7fbff;padding:20px}.wrap{max-width:900px;margin:0 auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.06)}h1{color:#0b67a3}.row{display:flex;gap:8px;margin-top:12px}input{padding:8px;border-radius:8px;border:1px solid #ddd}button{padding:8px 12px;border-radius:8px;border:none;background:#0b67a3;color:#fff;cursor:pointer}.qrbox{margin-top:16px;padding:12px;border:1px dashed #cfe9ff;border-radius:8px;background:#f0f8ff;font-size:13px}</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>QR / Пакеты 3D-моделей</h1>
+    <p>Сгенерируйте ссылку/QR для пакета моделей. На реальном проекте QR будет вести к скачиваемому архиву.</p>
+    <div class="row"><input id="name" placeholder="Имя пакета (например: models_kz)" value="models_kz"><button id="gen">Сгенерировать</button></div>
+    <div class="qrbox" id="qrbox">QR будет здесь</div>
+    <p style="margin-top:14px">Примечание: Генерируется JSON-пакет моделей для офлайн-скачивания (placeholder).</p>
+  </div>
+  <script>
+    document.getElementById('gen').addEventListener('click',()=>{const name=document.getElementById('name').value||'models_kz';const bundle={name,items:[{id:'snow_leopard',file:'snow_leopard.json'},{id:'saiga',file:'saiga.json'},{id:'eagle',file:'eagle.json'}],created:Date.now()};const uri='offline://bundle/'+encodeURIComponent(name);document.getElementById('qrbox').innerText='QR: '+uri+'\n\nСкачать: '+name+'.json';// create downloadable blob
+    const blob=new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name+'.json';a.innerText='Скачать пакет';a.style.display='inline-block';a.style.marginLeft='10px';document.getElementById('qrbox').appendChild(a);setTimeout(()=>URL.revokeObjectURL(url),4000);});
+  </script>
+</body>
+</html>

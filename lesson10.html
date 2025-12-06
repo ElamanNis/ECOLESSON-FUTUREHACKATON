@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Урок 10: Нервная система — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:linear-gradient(180deg,#fff,#f3f7ff);padding:20px}.container{max-width:900px;margin:0 auto;background:#fff;padding:26px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.06)}h1{color:#2d2f8f}h2{color:#3f44b0;margin-top:18px}p{line-height:1.7;color:#333}.img{height:180px;background:#f0f1ff;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#9aa0e6;margin:12px 0}.test{margin-top:18px;background:#f6f7ff;padding:16px;border-radius:10px}.btn{padding:10px 14px;border-radius:8px;border:none;background:#3f44b0;color:#fff;cursor:pointer}.back{background:#ddd;color:#333}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧠 Урок 10: Нервная система</h1>
+    <p>Нервная система управляет поведением и реакцией организма на окружающую среду. Изучим структуру, передачу импульсов и важные адаптации.</p>
+    <div class="img">Схема нервной системы (placeholder)</div>
+    <h2>1. Структура</h2>
+    <p>Нервная система состоит из центральной (головной и спинной мозг) и периферической (нервы). Нейроны передают сигналы электрическими и химическими способами.</p>
+    <h2>2. Рефлексы и обучение</h2>
+    <p>Рефлексы — быстрые автоматические ответы; обучение — изменение синаптических связей, приводящее к адаптации поведения.</p>
+    <h2>3. Нервная система у разных животных</h2>
+    <p>Простейшие организмы имеют примитивные нервные сети, у позвоночных — сложные центры обработки.</p>
+
+    <div class="test">
+      <h3>Тест</h3>
+      <form id="f">
+        <div>1. Что передаёт нервный импульс?<br>
+          <label><input type="radio" name="q1" value="a"> Нейроны</label><br>
+          <label><input type="radio" name="q1" value="b"> Кровь</label><br>
+          <label><input type="radio" name="q1" value="c"> Гормоны</label>
+        </div>
+        <div style="margin-top:8px">2. Что такое рефлекс?<br>
+          <label><input type="radio" name="q2" value="a"> Обученное поведение</label><br>
+          <label><input type="radio" name="q2" value="b"> Автоматический ответ</label><br>
+          <label><input type="radio" name="q2" value="c"> Мышечное сокращение</label>
+        </div>
+        <div style="margin-top:8px">3. Где находятся центры обработки информации?<br>
+          <label><input type="radio" name="q3" value="a"> В головном мозге</label><br>
+          <label><input type="radio" name="q3" value="b"> В кровеносных сосудах</label><br>
+          <label><input type="radio" name="q3" value="c"> В кожных покровах</label>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px"><button type="button" class="btn back" onclick="goBack()">← Назад</button><button type="submit" class="btn">Проверить</button></div>
+      </form>
+      <div id="out" style="margin-top:12px;display:none"></div>
+    </div>
+  </div>
+<script src="idb.js"></script>
+<script>
+  const ans={q1:'a',q2:'b',q3:'a'};
+  document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();let s=0;Object.keys(ans).forEach(k=>{const v=document.querySelector(`input[name="${k}"]:checked`);if(v&&v.value===ans[k])s++});const p=Math.round(s/3*100);const out=document.getElementById('out');out.style.display='block';out.innerText=`Результат: ${p}%`;localStorage.setItem('lesson10_score',p);await ECO_IDB.putScore('lesson10',p);});
+  function goBack(){window.location.href='lessons.html'}
+</script>
+</body>
+</html>

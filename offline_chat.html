@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Оффлайн помощник — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:linear-gradient(180deg,#f7fcff,#ffffff);padding:20px}.wrap{max-width:900px;margin:0 auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.06)}h1{color:#0b67a3}#qa{margin-top:12px}#answer{margin-top:12px;padding:12px;background:#f0f6ff;border-radius:8px}#ask{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd}.row{display:flex;gap:8px;margin-top:10px}.btn{padding:10px 12px;border-radius:8px;border:none;background:#0b67a3;color:#fff;cursor:pointer}</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Чат-помощник (оффлайн + GPT если есть интернет)</h1>
+    <p>Выберите вопрос из списка или введите свой. Если есть интернет, кнопка "GPT" покажет имитацию запроса к облаку.</p>
+    <div id="qa"></div>
+    <input id="ask" placeholder="Задать вопрос или выбрать из списка выше...">
+    <div class="row"><button id="findBtn" class="btn">Найти ответ (оффлайн)</button><button id="gptBtn" class="btn">GPT (онлайн)</button></div>
+    <div id="answer">Ответ появится здесь.</div>
+  </div>
+<script>
+  let qa=[];async function load(){try{const r=await fetch('offline_qa.json');qa=await r.json();renderList()}catch(e){console.warn('QA load error',e)} }
+  function renderList(){const el=document.getElementById('qa');el.innerHTML='';qa.slice(0,20).forEach(x=>{const d=document.createElement('div');d.style.padding='8px';d.style.borderBottom='1px solid #eee';d.style.cursor='pointer';d.innerText=(x.id+". ")+x.q;d.onclick=()=>{document.getElementById('ask').value=x.q;document.getElementById('answer').innerText=(x.a||x.kz_a)};el.appendChild(d)})}
+  document.getElementById('findBtn').addEventListener('click',()=>{const q=document.getElementById('ask').value.trim();if(!q){alert('Введите вопрос');return}const found=qa.find(x=>x.q.toLowerCase().includes(q.toLowerCase()));document.getElementById('answer').innerText=found?found.a:'Ответ не найден в офлайн базе.'});
+  document.getElementById('gptBtn').addEventListener('click',()=>{if(navigator.onLine){document.getElementById('answer').innerText='[GPT симуляция] Если бы был доступ — ответ был бы более подробным.'}else{document.getElementById('answer').innerText='Нет интернета — используйте офлайн БД (20 Q&A).'}});
+  load();
+</script>
+</body>
+</html>

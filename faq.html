@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - Часто задаваемые вопросы | ECOLESSON</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #f8fafb 0%, #e8f4f1 100%);
+      min-height: 100vh;
+      color: #1a2332;
+    }
+
+    nav {
+      background: linear-gradient(90deg, #0a7a5c 0%, #00a882 100%);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: white;
+      text-decoration: none;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-size: 0.95rem;
+      transition: opacity 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    .back-link {
+      background: rgba(255,255,255,0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .back-link:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: #0a7a5c;
+      margin-bottom: 0.5rem;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #666;
+      animation: fadeIn 0.8s ease-out 0.2s both;
+    }
+
+    .faq-grid {
+      display: grid;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .faq-item:hover {
+      box-shadow: 0 4px 16px rgba(10, 122, 92, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .faq-question {
+      background: linear-gradient(90deg, #0a7a5c 0%, #00a882 100%);
+      color: white;
+      padding: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 1.05rem;
+      user-select: none;
+    }
+
+    .faq-question:hover {
+      background: linear-gradient(90deg, #086b4a 0%, #009670 100%);
+    }
+
+    .faq-toggle {
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-toggle {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 1.5rem;
+      background: #f8fafb;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+      padding: 1.5rem;
+    }
+
+    .faq-answer p {
+      line-height: 1.7;
+      color: #333;
+      margin-bottom: 0.8rem;
+    }
+
+    .faq-answer ul {
+      margin-left: 1.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .faq-answer li {
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .categories {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .category-btn {
+      padding: 0.6rem 1.2rem;
+      background: white;
+      border: 2px solid #0a7a5c;
+      color: #0a7a5c;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .category-btn.active {
+      background: linear-gradient(90deg, #0a7a5c 0%, #00a882 100%);
+      color: white;
+      border-color: #0a7a5c;
+    }
+
+    .category-btn:hover {
+      background: linear-gradient(90deg, #0a7a5c 0%, #00a882 100%);
+      color: white;
+      border-color: #00a882;
+    }
+
+    .contact-section {
+      background: linear-gradient(135deg, #0a7a5c 0%, #00a882 100%);
+      color: white;
+      padding: 3rem;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .contact-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-section p {
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-link {
+      display: inline-block;
+      background: white;
+      color: #0a7a5c;
+      padding: 0.8rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.3s;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-2px);
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    footer {
+      background: #0f1419;
+      color: #999;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav a {
+        margin-left: 0;
+        margin: 0.5rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .container {
+        padding: 1.5rem;
+      }
+
+      .contact-section {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">🌍 ECOLESSON</div>
+    <div>
+      <a href="index.html" class="back-link">← На главную</a>
+      <a href="lessons.html">Уроки</a>
+      <a href="dashboard.html">Прогресс</a>
+      <a href="blog.html">Блог</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Часто задаваемые вопросы</h1>
+      <p>Найдите ответы на популярные вопросы о ECOLESSON</p>
+    </div>
+
+    <div class="categories">
+      <button class="category-btn active" onclick="filterFAQ('все')">Все вопросы</button>
+      <button class="category-btn" onclick="filterFAQ('учебный')">Учебный процесс</button>
+      <button class="category-btn" onclick="filterFAQ('технический')">Техническое</button>
+      <button class="category-btn" onclick="filterFAQ('аккаунт')">Аккаунт</button>
+      <button class="category-btn" onclick="filterFAQ('приватность')">Приватность</button>
+    </div>
+
+    <div class="faq-grid" id="faqGrid"></div>
+
+    <div class="contact-section">
+      <h2>Не нашли ответ?</h2>
+      <p>Если у вас есть вопросы, которые не указаны здесь, свяжитесь с нами</p>
+      <a href="contact.html" class="contact-link">Написать в поддержку →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 ECOLESSON. Все права защищены. | <a href="#" style="color:#999">Условия использования</a></p>
+  </footer>
+
+  <script>
+    const faqData = [
+      {
+        category: 'учебный',
+        question: 'Какой возрастной группе подходит ECOLESSON?',
+        answer: 'ECOLESSON разработан для учеников 7-11 классов (12-17 лет). Контент структурирован по классам, поэтому каждый ученик может выбрать материал соответствующего уровня сложности.'
+      },
+      {
+        category: 'учебный',
+        question: 'Сколько уроков в курсе?',
+        answer: 'На платформе доступно 16 полноценных уроков по биологии и экологии, охватывающих темы от клеток до биоэтики. Каждый урок включает теорию, диаграммы, тесты и интерактивные задания.'
+      },
+      {
+        category: 'учебный',
+        question: 'Можно ли учиться в собственном темпе?',
+        answer: 'Да, полностью! Нет жестких сроков или установленного расписания. Вы можете проходить уроки в любое время, в любом порядке. Система автоматически сохраняет ваш прогресс.'
+      },
+      {
+        category: 'учебный',
+        question: 'Как работают тесты?',
+        answer: 'Каждый урок содержит тесты для проверки знаний. Вы получаете оценку сразу же после прохождения теста. Система сохраняет ваши результаты, и вы можете повторить тест столько раз, сколько захотите.'
+      },
+      {
+        category: 'учебный',
+        question: 'Что означают значки (бейджи)?',
+        answer: 'Значки - это награды за достижения: прохождение уроков, решение тестов, участие в миссиях и социальное взаимодействие. Они появляются в вашем профиле и мотивируют дальнейшее обучение.'
+      },
+      {
+        category: 'технический',
+        question: 'Требуется ли интернет для использования ECOLESSON?',
+        answer: 'ECOLESSON работает и без интернета! После первой загрузки страниц, весь контент кэшируется. Вы можете учиться в оффлайн режиме, а при наличии интернета данные синхронизируются.'
+      },
+      {
+        category: 'технический',
+        question: 'На каких устройствах работает платформа?',
+        answer: 'ECOLESSON полностью адаптирована для всех устройств: компьютеры, планшеты и смартфоны. Просто откройте браузер и начните учиться.'
+      },
+      {
+        category: 'технический',
+        question: 'Какой браузер нужно использовать?',
+        answer: 'Платформа совместима со всеми современными браузерами: Chrome, Firefox, Safari, Edge. Рекомендуется использовать последние версии браузеров для лучшего опыта.'
+      },
+      {
+        category: 'технический',
+        question: 'Как восстановить пароль?',
+        answer: 'Ваши данные хранятся локально на вашем устройстве. Если вы забыли пароль, очистите данные браузера и зарегистрируйтесь снова. Рекомендуем сохранить логин и пароль в безопасном месте.'
+      },
+      {
+        category: 'аккаунт',
+        question: 'Как создать аккаунт?',
+        answer: 'Просто нажмите "Начать обучение" на главной странице и заполните форму регистрации со своим именем, фамилией, email и выберите свой класс. Ваш аккаунт создается автоматически.'
+      },
+      {
+        category: 'аккаунт',
+        question: 'Как изменить данные профиля?',
+        answer: 'Зайдите в раздел "Мой профиль". Там вы можете обновить свое имя, класс и другую информацию. Изменения сохраняются автоматически в вашем браузере.'
+      },
+      {
+        category: 'аккаунт',
+        question: 'Можно ли иметь несколько аккаунтов?',
+        answer: 'Вы можете создать разные аккаунты на разных браузерах или устройствах. Однако на одном браузере хранится информация об одном аккаунте.'
+      },
+      {
+        category: 'приватность',
+        question: 'Где хранятся мои данные?',
+        answer: 'Все данные хранятся локально на вашем устройстве в памяти браузера (localStorage и IndexedDB). Никакая информация не передается на серверы.'
+      },
+      {
+        category: 'приватность',
+        question: 'Безопасна ли платформа?',
+        answer: 'ECOLESSON не собирает и не хранит персональные данные на серверах. Все ваши данные остаются на вашем устройстве. Это обеспечивает максимальную конфиденциальность и безопасность.'
+      },
+      {
+        category: 'приватность',
+        question: 'Как удалить свой аккаунт?',
+        answer: 'Чтобы удалить аккаунт, очистите данные браузера для сайта ECOLESSON. Все ваши данные будут удалены. Дополнительно, вы можете связаться с поддержкой для помощи.'
+      },
+      {
+        category: 'приватность',
+        question: 'Видят ли учителя мой прогресс?',
+        answer: 'Нет. ECOLESSON - это личная платформа для самостоятельного обучения. Вашу статистику видите только вы. Учителя не имеют доступа к вашему прогрессу без вашего разрешения.'
+      }
+    ];
+
+    function renderFAQ(category = 'все') {
+      const grid = document.getElementById('faqGrid');
+      grid.innerHTML = '';
+
+      const filtered = category === 'все' ? faqData : faqData.filter(item => item.category === category);
+
+      filtered.forEach((item, index) => {
+        const faqItem = document.createElement('div');
+        faqItem.className = 'faq-item';
+        faqItem.innerHTML = `
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <span>${item.question}</span>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            <p>${item.answer}</p>
+          </div>
+        `;
+        grid.appendChild(faqItem);
+      });
+    }
+
+    function toggleFAQ(element) {
+      const parent = element.parentElement;
+      parent.classList.toggle('active');
+    }
+
+    function filterFAQ(category) {
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      renderFAQ(category);
+    }
+
+    renderFAQ();
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Мини-игра: Memory — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:linear-gradient(180deg,#fffdfa,#f0fff6);padding:20px}.wrap{max-width:900px;margin:0 auto;background:#fff;padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.06)}h1{color:#0a6b55}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.card{background:#f7fff8;border-radius:8px;padding:18px;text-align:center;cursor:pointer;border:1px solid #e6f3ea}.hidden{background:#cfeedd}.btn{margin-top:12px;padding:10px;border-radius:8px;border:none;background:#0a6b55;color:#fff}</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Мини-игра: Memory (симуляция)</h1>
+    <p>Найди пары животных — за 3 пары даётся значок.</p>
+    <div class="grid" id="board"></div>
+    <button class="btn" id="reset">Начать заново</button>
+    <div id="msg" style="margin-top:12px;color:#333"></div>
+  </div>
+<script src="idb.js"></script>
+<script>
+  const animals=['Барс','Сайгак','Беркут','Лось'];let cards=[];let first=null,second=null,matches=0;function init(){cards=[...animals,...animals].sort(()=>Math.random()-0.5);const board=document.getElementById('board');board.innerHTML='';cards.forEach((c,i)=>{const d=document.createElement('div');d.className='card';d.dataset.idx=i;d.innerText='?';d.onclick=()=>flip(d);board.appendChild(d)});matches=0;document.getElementById('msg').innerText=''}
+  function flip(el){if(el.classList.contains('found')||el===first) return;el.innerText=cards[el.dataset.idx];el.classList.add('hidden');if(!first){first=el;return}else{second=el;setTimeout(check,700)}}
+  async function check(){if(first.innerText===second.innerText){first.classList.add('found');second.classList.add('found');matches++;if(matches>=animals.length){document.getElementById('msg').innerText='Победа! Вы получили значок.';await ECO_IDB.addBadge({name:'Memory Master',desc:'Победа в мини-игре'});await ECO_IDB.putScore('points', (await ECO_IDB.getScore('points')) || 0 + 20);} }else{first.innerText='?';second.innerText='?';first.classList.remove('hidden');second.classList.remove('hidden')}first=null;second=null}
+  document.getElementById('reset').addEventListener('click',init);init();
+</script>
+</body>
+</html>

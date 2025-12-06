@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Урок 6: Растения — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:linear-gradient(180deg,#fff,#f6fff2);padding:20px}.container{max-width:900px;margin:0 auto;background:#fff;padding:26px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.06)}h1{color:#1b6b2b}h2{color:#2e8b43;margin-top:18px}p{line-height:1.7;color:#333}.img{width:100%;height:200px;background:#eef8ee;border-radius:8px;margin:12px 0;display:flex;align-items:center;justify-content:center;color:#6b9c75}.test{margin-top:18px;background:#f2fff4;padding:16px;border-radius:10px}.btn{padding:10px 14px;border-radius:8px;border:none;background:#2e8b43;color:#fff;cursor:pointer}.back{background:#ddd;color:#333}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌿 Урок 6: Растения</h1>
+    <p>Растения — основа большинства экосистем. Здесь мы разберём строение, фотосинтез, размножение и роль растений в сохранении среды обитания.</p>
+    <div class="img">Изображение: Растения (placeholder)</div>
+    <h2>1. Строение растения</h2>
+    <p>Корень, стебель, листья, цветок и плоды — основные органы. Каждый выполняет функцию поглощения воды, транспорта веществ, фотосинтеза, размножения.</p>
+    <h2>2. Фотосинтез</h2>
+    <p>Процесс преобразования солнечной энергии в химическую: CO₂ + H₂O → C₆H₁₂O₆ + O₂. Фотосинтез обеспечивает кислород и органическое вещество для экосистем.</p>
+    <h2>3. Роль в экосистеме</h2>
+    <p>Растения формируют биомассу, поддерживают почвы, предотвращают эрозии, служат пищей и убежищем для животных.</p>
+    <h2>4. Сохранение флоры</h2>
+    <p>Защита редких растений: ботанические сады, семенные банки, охраняемые территории и изучение биологии вида.</p>
+
+    <div class="test">
+      <h3>Тест</h3>
+      <form id="form">
+        <div>1. Где происходит фотосинтез?<br>
+          <label><input type="radio" name="q1" value="a"> В листьях</label><br>
+          <label><input type="radio" name="q1" value="b"> В корнях</label><br>
+          <label><input type="radio" name="q1" value="c"> В цветах</label>
+        </div>
+        <div style="margin-top:10px">2. Что предотвращают растения в почве?<br>
+          <label><input type="radio" name="q2" value="a"> Эрозию</label><br>
+          <label><input type="radio" name="q2" value="b"> Изменение климата</label><br>
+          <label><input type="radio" name="q2" value="c"> Загрязнение</label>
+        </div>
+        <div style="margin-top:10px">3. Как хранить генетический материал редких растений?<br>
+          <label><input type="radio" name="q3" value="a"> В семенных банках</label><br>
+          <label><input type="radio" name="q3" value="b"> В охраняемых лесах</label><br>
+          <label><input type="radio" name="q3" value="c"> В ботанических садах</label>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px"><button type="button" class="btn back" onclick="goBack()">← Назад</button><button type="submit" class="btn">Проверить</button></div>
+      </form>
+      <div id="result" style="margin-top:12px;display:none"></div>
+    </div>
+  </div>
+<script src="idb.js"></script>
+<script>
+  const answers={q1:'a',q2:'a',q3:'a'};
+  document.getElementById('form').addEventListener('submit',async e=>{e.preventDefault();let s=0;Object.keys(answers).forEach(k=>{const v=document.querySelector(`input[name="${k}"]:checked`);if(v&&v.value===answers[k])s++});const p=Math.round(s/3*100);const el=document.getElementById('result');el.style.display='block';el.innerText=`Результат: ${p}%`;localStorage.setItem('lesson6_score',p);await ECO_IDB.putScore('lesson6',p);});
+  function goBack(){window.location.href='lessons.html'}
+</script>
+</body>
+</html>

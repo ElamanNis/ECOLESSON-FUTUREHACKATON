@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Урок 16: Биоэтика — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:linear-gradient(180deg,#fff,#fff8f2);padding:20px}.container{max-width:900px;margin:0 auto;background:#fff;padding:26px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.06)}h1{color:#6b3a00}h2{color:#8a4f00;margin-top:18px}p{line-height:1.7;color:#333}.img{height:180px;background:#fff6ea;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#e0b78a;margin:12px 0}.test{margin-top:18px;background:#fff8f0;padding:16px;border-radius:10px}.btn{padding:10px 14px;border-radius:8px;border:none;background:#8a4f00;color:#fff;cursor:pointer}.back{background:#ddd;color:#333}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚖️ Урок 16: Биоэтика</h1>
+    <p>Биоэтика рассматривает моральные и правовые вопросы в биологии и охране природы: вмешательство в геном, использование животных, права будущих поколений.</p>
+    <div class="img">Биоэтика (placeholder)</div>
+    <h2>1. Основные принципы</h2>
+    <p>Принципы: уважение к жизни, справедливость, ответственность перед природой и людьми. Применяются в исследованиях и при принятии решений об охране.</p>
+    <h2>2. Примеры дилемм</h2>
+    <p>Использование генетической модификации для восстановления популяций, вмешательство в поведение видов ради сохранения экосистем, баланс интересов человека и природы.</p>
+    <h2>3. Этические подходы</h2>
+    <p>Утилитаризм, деонтология и экоцентризм — разные подходы к решению биоэтических проблем.</p>
+
+    <div class="test">
+      <h3>Тест</h3>
+      <form id="f">
+        <div>1. Что изучает биоэтика?<br>
+          <label><input type="radio" name="q1" value="a"> Мораль и этику в биологии</label><br>
+          <label><input type="radio" name="q1" value="b"> Технологии выращивания растений</label><br>
+          <label><input type="radio" name="q1" value="c"> Экономику охраны природы</label>
+        </div>
+        <div style="margin-top:8px">2. Что важно учитывать при вмешательстве в популяцию?<br>
+          <label><input type="radio" name="q2" value="a"> Только эффективность</label><br>
+          <label><input type="radio" name="q2" value="b"> Этичность, долгосрочные последствия и согласие общества</label><br>
+          <label><input type="radio" name="q2" value="c"> Стоимость</label>
+        </div>
+        <div style="margin-top:8px">3. Какой подход ставит в центр природу как самую ценную сущность?<br>
+          <label><input type="radio" name="q3" value="a"> Утилитаризм</label><br>
+          <label><input type="radio" name="q3" value="b"> Деонтология</label><br>
+          <label><input type="radio" name="q3" value="c"> Экоцентризм</label>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px"><button type="button" class="btn back" onclick="goBack()">← Назад</button><button type="submit" class="btn">Проверить</button></div>
+      </form>
+      <div id="out" style="margin-top:12px;display:none"></div>
+    </div>
+  </div>
+<script src="idb.js"></script>
+<script>
+  const ans={q1:'a',q2:'b',q3:'c'};
+  document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();let s=0;Object.keys(ans).forEach(k=>{const v=document.querySelector(`input[name="${k}"]:checked`);if(v&&v.value===ans[k])s++});const p=Math.round(s/3*100);const out=document.getElementById('out');out.style.display='block';out.innerText=`Результат: ${p}%`;localStorage.setItem('lesson16_score',p);await ECO_IDB.putScore('lesson16',p);});
+  function goBack(){window.location.href='lessons.html'}
+</script>
+</body>
+</html>

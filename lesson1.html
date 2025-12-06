@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 1: Клетки - ECOLESSON</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .content {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .content h2 {
+            color: #667eea;
+            font-size: 22px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+        }
+
+        .content ul, .content ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .content li {
+            margin-bottom: 10px;
+        }
+
+        .test-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .test-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question p {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 12px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option input {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: #ddd;
+            color: #333;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+        }
+
+        .result {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result.success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+
+        .result.failed {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+        }
+
+        .result p {
+            margin: 0;
+            font-weight: bold;
+        }
+
+        /* 3D cube placeholder */
+        .cube {
+            width: 160px;
+            height: 160px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spin 8s infinite linear;
+        }
+
+        .cube .face {
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            display:flex;align-items:center;justify-content:center;
+            background: linear-gradient(135deg,#fff,#f0f8ff);
+            border:2px solid rgba(10,122,92,0.08);
+            font-weight:700;color:#0a7a5c;border-radius:8px;
+        }
+
+        .cube .front  { transform: translateZ(80px); }
+        .cube .back   { transform: rotateY(180deg) translateZ(80px); }
+        .cube .right  { transform: rotateY(90deg) translateZ(80px); }
+        .cube .left   { transform: rotateY(-90deg) translateZ(80px); }
+        .cube .top    { transform: rotateX(90deg) translateZ(80px); }
+        .cube .bottom { transform: rotateX(-90deg) translateZ(80px); }
+
+        @keyframes spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📖 Урок 1: Клетки</h1>
+            <p>Изучите строение и функции клетки - основной единицы жизни</p>
+        </div>
+
+        <div class="content" id="panels">
+            <!-- Панели: каждая панель - отдельная "комната/панель" для навигации стрелками -->
+            <section class="panel" data-index="0">
+                <h2>Введение: что такое клетка?</h2>
+                <p>Клетка — фундаментальная структурная и функциональная единица всех живых организмов. Она способна самостоятельно
+                поддерживать обмен веществ, получать энергию, размножаться и реагировать на внешние раздражители. Все ткани,
+                органы и системы организма состоят из клеток, которые взаимодействуют между собой, образуя сложные биологические
+                системы. Понимание структуры и функций клетки позволяет разбираться в процессах роста, развития, обмена веществ и
+                наследственности — это база для дальнейшего изучения биологии.</p>
+            </section>
+
+            <section class="panel" data-index="1" style="display:none;">
+                <h2>Типы клеток и их различия</h2>
+                <p>Клетки делятся на прокариотические и эукариотические. Прокариоты (бактерии и археи) проще по строению:
+                у них отсутствует оформленное ядро, а генетический материал располагается в цитоплазме. Эукариоты (растения,
+                животные, грибы) имеют ядро и множество специализированных органелл, таких как митохондрии, эндоплазматическая
+                сеть и аппарат Гольджи. У растительных клеток есть клеточная стенка и хлоропласты, обеспечивающие фотосинтез.</p>
+                <img src="assets/cell.svg" alt="Схема клетки" style="width:100%;max-width:480px;margin-top:12px;border-radius:8px;">
+            </section>
+
+            <section class="panel" data-index="2" style="display:none;">
+                <h2>Органеллы и их функции</h2>
+                <p>Внутри эукариотической клетки органеллы выполняют специализированные роли: ядро хранит ДНК и контролирует
+                процессы синтеза белка; рибосомы — места сборки полипептидов; митохондрии отвечают за выработку АТФ; эндоплазматическая
+                сеть и аппарат Гольджи участвуют в синтезе, модификации и транспортировке молекул. Лизосомы и пероксисомы «утилизируют"
+                молекулы и участвуют в переработке отходов.</p>
+                <img src="assets/organelle.svg" alt="Органелла" style="width:60%;max-width:320px;margin-top:12px;border-radius:8px;">
+            </section>
+
+            <section class="panel" data-index="3" style="display:none;">
+                <h2>Клеточные процессы</h2>
+                <p>Клетки осуществляют множество жизненно важных процессов: метаболизм (катаболизм и анаболизм), транспорт веществ через
+                мембраны, деление и апоптоз. Клеточное дыхание, фотосинтез и синтез белка — фундаментальные цепочки реакций, которые
+                поддерживают жизнь. Нарушения в этих процессах приводят к заболеваниям и нарушению гомеостаза.</p>
+            </section>
+
+            <section class="panel" data-index="4" style="display:none;">
+                <h2>3D-модель и визуализация</h2>
+                <p>Ниже — интерактивный плейсхолдер 3D-модели клетки. В дальнейшем сюда можно подключить реальную glTF модель
+                (через &lt;model-viewer&gt; или Three.js). Пока — CSS3 3D-куб для визуального эффекта.</p>
+                <div id="modelWrap" style="margin-top:16px;display:flex;justify-content:center;">
+                    <div class="cube">
+                        <div class="face front">Ядро</div>
+                        <div class="face back">Митохондрии</div>
+                        <div class="face right">Рибосомы</div>
+                        <div class="face left">ЭПС</div>
+                        <div class="face top">Гольджи</div>
+                        <div class="face bottom">Лизосомы</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" data-index="5" style="display:none;">
+                <h2>Краткое резюме</h2>
+                <p>Клетка — это сложная система, объединяющая множество компонентов и процессов, обеспечивающих жизнь. Знание
+                строения, типов и функций клеток помогает понять принципы биологии, медицину и экологию. Практикуйте задания и тесты,
+                чтобы закрепить ключевые концепции: строение клетки, функции органелл и отличие прокариот от эукариот.</p>
+            </section>
+        </div>
+
+        <!-- Панель навигации внутри урока -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0;">
+            <button class="btn btn-back" onclick="prevPanel()">← Назад</button>
+            <div style="display:flex;gap:10px;align-items:center">
+                <button class="btn btn-back" onclick="goLessonPrev()">◀ Предыдущий урок</button>
+                <button class="btn btn-back" onclick="goLessonNext()">Следующий урок ▶</button>
+            </div>
+            <button class="btn btn-back" onclick="nextPanel()">Вперёд →</button>
+        </div>
+
+        <div class="test-section">
+            <h3>✓ Проверь свои знания</h3>
+
+            <form id="testForm">
+                <div class="question">
+                    <p>1. Какая часть клетки содержит генетическую информацию?</p>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q1" value="a"> Ядро
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="b"> Рибосома
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="c"> Эндоплазматическая сеть
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="d"> Аппарат Гольджи
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p>2. Какие клетки не имеют ядра?</p>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q2" value="a"> Растительные клетки
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="b"> Бактериальные клетки
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="c"> Животные клетки
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="d"> Грибные клетки
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p>3. Где производится энергия в клетке?</p>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q3" value="a"> В ядре
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="b"> В рибосомах
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="c"> В митохондриях
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="d"> В эндоплазматической сети
+                        </label>
+                    </div>
+                </div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-back" onclick="goBack()">← Вернуться</button>
+                        <button type="submit" class="btn btn-submit">✓ Проверить ответы</button>
+                    </div>
+            </form>
+
+            <div class="result" id="result">
+                <p id="resultText"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const correctAnswers = {
+            q1: 'a', q2: 'b', q3: 'c', q4: 'a', q5: 'd', q6: 'b', q7: 'c', q8: 'a', q9: 'b', q10: 'c', q11: 'a', q12: 'd', q13: 'b', q14: 'c', q15: 'a'
+        };
+
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            let score = 0;
+            let total = Object.keys(correctAnswers).length;
+            let answered = 0;
+
+            Object.keys(correctAnswers).forEach(question => {
+                const userAnswer = document.querySelector(`input[name="${question}"]:checked`);
+                if (userAnswer) {
+                    answered++;
+                    if (userAnswer.value === correctAnswers[question]) {
+                        score++;
+                    }
+                }
+            });
+
+            const percentage = Math.round((score / total) * 100);
+            const resultDiv = document.getElementById('result');
+            const resultText = document.getElementById('resultText');
+
+            resultDiv.classList.remove('show','success','failed');
+            if (percentage >= 70) {
+                resultDiv.classList.add('show','success');
+                resultText.innerHTML = `✅ Отлично! Вы набрали ${percentage}% (${score}/${total})`;
+            } else {
+                resultDiv.classList.add('show','failed');
+                resultText.innerHTML = `❌ Вы набрали ${percentage}% (${score}/${total}). Попробуйте ещё раз.`;
+            }
+
+            // Сохраняем результат в localStorage и IndexedDB key (legacy)
+            try{ localStorage.setItem('lesson1_score', percentage); }catch(e){}
+            try{ localStorage.setItem('lesson1_score_raw', JSON.stringify({score, total, timestamp: new Date().toISOString()})); }catch(e){}
+        });
+
+        function goBack() {
+            window.location.href = 'lessons.html';
+        }
+        // Panel navigation
+        let currentPanel = 0;
+        const panels = Array.from(document.querySelectorAll('.panel'));
+
+        function showPanel(idx){
+            panels.forEach(p=>p.style.display='none');
+            const panel = panels[idx];
+            if(panel) panel.style.display = '';
+            currentPanel = idx;
+            // smooth scroll to top of lesson
+            window.scrollTo({top:0,behavior:'smooth'});
+        }
+
+        function nextPanel(){
+            if(currentPanel < panels.length-1) showPanel(currentPanel+1);
+        }
+
+        function prevPanel(){
+            if(currentPanel > 0) showPanel(currentPanel-1);
+        }
+
+        // Lesson navigation
+        function goLessonPrev(){
+            // lesson1 previous -> lessons list
+            window.location.href = 'lessons.html';
+        }
+
+        function goLessonNext(){
+            // try go to lesson2
+            window.location.href = 'lesson2.html';
+        }
+
+        // Initialize panels on load
+        document.addEventListener('DOMContentLoaded', ()=>{
+            // ensure panels variable is populated
+            showPanel(0);
+        });
+    </script>
+</body>
+</html>

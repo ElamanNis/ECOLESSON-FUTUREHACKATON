@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AR/VR — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:linear-gradient(180deg,#eef9f6,#ffffff);padding:20px}.wrap{max-width:1000px;margin:0 auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border-radius:10px;padding:14px;border:1px solid #e9f6f0;background:#fcfffe;text-align:center}.card h3{color:#0a6b55}.btn{display:inline-block;margin-top:8px;padding:8px 12px;background:#0a6b55;color:#fff;text-decoration:none;border-radius:8px}.qr{margin-top:10px;border:1px dashed #cededd;padding:8px;font-size:12px;color:#556}</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>AR / VR модели (симуляция)</h1>
+    <p>Три модели Красной книги — снежный барс, сайгак, беркут. Предоставлены ссылки для скачивания и простая "QR-картинка" для офлайн-демонстрации.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Снежный барс</h3>
+        <p>3D-модель (placeholder)</p>
+        <a class="btn" href="#" onclick="downloadModel('snow_leopard')">Скачать</a>
+        <div class="qr" id="qr1"></div>
+      </div>
+      <div class="card">
+        <h3>Сайгак</h3>
+        <p>3D-модель (placeholder)</p>
+        <a class="btn" href="#" onclick="downloadModel('saiga')">Скачать</a>
+        <div class="qr" id="qr2"></div>
+      </div>
+      <div class="card">
+        <h3>Беркут</h3>
+        <p>3D-модель (placeholder)</p>
+        <a class="btn" href="#" onclick="downloadModel('eagle')">Скачать</a>
+        <div class="qr" id="qr3"></div>
+      </div>
+    </div>
+    <p style="margin-top:18px;color:#444">Примечание: файлы — демонстрационные JSON-описания моделей. На реальном проекте сюда подгружаются `.glb`/`.usdz` файлы.</p>
+  </div>
+  <script>
+    function makeBlob(name){const txt=`{\n  "model":"${name}",\n  "type":"placeholder",\n  "info":"This is a placeholder model for ${name}"\n}`;return new Blob([txt],{type:'application/json'})}
+    function downloadModel(name){const b=makeBlob(name);const url=URL.createObjectURL(b);const a=document.createElement('a');a.href=url;a.download=name+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+    function drawQR(el,uri){ // простая имитация QR — текст + box
+      el.innerHTML='[QR] '+uri.slice(0,40)+"...";}
+    document.addEventListener('DOMContentLoaded',()=>{drawQR(document.getElementById('qr1'),'offline://models/snow_leopard.json');drawQR(document.getElementById('qr2'),'offline://models/saiga.json');drawQR(document.getElementById('qr3'),'offline://models/eagle.json')});
+  </script>
+</body>
+</html>

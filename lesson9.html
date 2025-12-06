@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Урок 9: Кровообращение — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:linear-gradient(180deg,#fff,#fff7fb);padding:20px}.container{max-width:900px;margin:0 auto;background:#fff;padding:26px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.06)}h1{color:#7a2b2b}h2{color:#a03333;margin-top:18px}p{line-height:1.7;color:#333}.img{height:180px;background:#fff0f0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#d98c8c;margin:12px 0}.test{margin-top:18px;background:#fff6f6;padding:16px;border-radius:10px}.btn{padding:10px 14px;border-radius:8px;border:none;background:#a03333;color:#fff;cursor:pointer}.back{background:#ddd;color:#333}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>❤️ Урок 9: Кровообращение</h1>
+    <p>Кровообращение переносит кислород и питательные вещества, удаляет продукты обмена и участвует в терморегуляции. Сравним системы у разных групп животных.</p>
+    <div class="img">Схема сердечно-сосудистой системы (placeholder)</div>
+    <h2>1. Компоненты системы</h2>
+    <p>Сердце, сосуды (артерии, вены, капилляры) и кровь. У рыб — двухкамерное сердце, у млекопитающих и птиц — четырёхкамерное.</p>
+    <h2>2. Функции и регуляция</h2>
+    <p>Пульс, артериальное давление, гемоглобин и обмен веществ — ключевые показатели. Адаптации показывают связь между образом жизни и системой кровообращения.</p>
+    <h2>3. Болезни и экология</h2>
+    <p>Загрязнение и токсины в среде действуют на здоровье популяций: изменения репродуктивной способности и смертности.</p>
+
+    <div class="test">
+      <h3>Тест</h3>
+      <form id="f">
+        <div>1. Что транспортирует кровь?<br>
+          <label><input type="radio" name="q1" value="a"> Только кислород</label><br>
+          <label><input type="radio" name="q1" value="b"> Кислород и питательные вещества</label><br>
+          <label><input type="radio" name="q1" value="c"> Только углекислый газ</label>
+        </div>
+        <div style="margin-top:8px">2. Сколько камер в сердце млекопитающих?<br>
+          <label><input type="radio" name="q2" value="a"> Две</label><br>
+          <label><input type="radio" name="q2" value="b"> Три</label><br>
+          <label><input type="radio" name="q2" value="c"> Четыре</label>
+        </div>
+        <div style="margin-top:8px">3. Что может повлиять на здоровье популяций?<br>
+          <label><input type="radio" name="q3" value="a"> Загрязнение среды</label><br>
+          <label><input type="radio" name="q3" value="b"> Хорошая охрана</label><br>
+          <label><input type="radio" name="q3" value="c"> Контроль численности</label>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px"><button type="button" class="btn back" onclick="goBack()">← Назад</button><button type="submit" class="btn">Проверить</button></div>
+      </form>
+      <div id="out" style="margin-top:12px;display:none"></div>
+    </div>
+  </div>
+<script src="idb.js"></script>
+<script>
+  const ans={q1:'b',q2:'c',q3:'a'};
+  document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();let s=0;Object.keys(ans).forEach(k=>{const v=document.querySelector(`input[name="${k}"]:checked`);if(v&&v.value===ans[k])s++});const p=Math.round(s/3*100);const out=document.getElementById('out');out.style.display='block';out.innerText=`Результат: ${p}%`;localStorage.setItem('lesson9_score',p);await ECO_IDB.putScore('lesson9',p);});
+  function goBack(){window.location.href='lessons.html'}
+</script>
+</body>
+</html>

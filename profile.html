@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Профиль — ECOLESSON</title>
+<style>body{font-family:Segoe UI,Arial;background:#fff7f0;padding:20px}.wrap{max-width:900px;margin:0 auto;background:#fff;padding:18px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.05)}h1{color:#8a3d00}.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.badge{background:#fff3e6;padding:10px;border-radius:8px;border:1px solid #ffddb8}.leader{margin-top:18px}</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Мой профиль</h1>
+    <p id="userInfo">Загрузка пользователя...</p>
+    <p>Очки: <strong id="points">0</strong></p>
+    <h3>Значки</h3>
+    <div class="badges" id="badgesArea">(нет)</div>
+    <h3 class="leader">Лидерборд (симуляция)</h3>
+    <div id="board"></div>
+    <p style="margin-top:14px;color:#666">Данные хранятся локально в IndexedDB.</p>
+  </div>
+  <script src="idb.js"></script>
+  <script>
+    async function load(){try{await ECO_IDB.migrateLocalStorage();const pts=await ECO_IDB.getScore('points')||0;document.getElementById('points').innerText=pts;const b=await ECO_IDB.listBadges();const area=document.getElementById('badgesArea');area.innerHTML='';if(b.length===0)area.innerText='(нет)';else b.forEach(x=>{const el=document.createElement('div');el.className='badge';el.innerText=x.name;area.appendChild(el)});
+      const userText='Гость (зарегистрируйтесь для персонального профиля)';document.getElementById('userInfo').innerText=userText; // простая симуляция
+      // симуляция лидерборда
+      const board=document.getElementById('board');const sample=[{name:'Айнур',points:320},{name:'Бек',points:290},{name:'Вы',points:pts}];board.innerHTML=sample.map(s=>`<div>${s.name}: ${s.points} очк.</div>`).join('');
+    }catch(e){console.warn(e)} }
+    load();
+  </script>
+</body>
+</html>

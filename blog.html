@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Блог и новости — ECOLESSON</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial;background:#f8fafb;color:#333}
+nav{background:linear-gradient(135deg,#0a7a5c,#00a882);color:#fff;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-weight:700;font-size:1.3rem}
+nav a{color:#fff;margin-left:1rem;text-decoration:none}
+nav a:hover{opacity:0.8}
+.container{max-width:1000px;margin:0 auto;padding:2rem}
+h1{color:#0a7a5c;margin-bottom:1rem}
+.hero{background:linear-gradient(135deg,#0a7a5c,#004d38);color:#fff;padding:3rem 2rem;border-radius:12px;margin-bottom:2rem;text-align:center}
+.hero h2{font-size:2rem;margin-bottom:0.5rem}
+.hero p{opacity:0.95}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:2rem}
+.blog-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.08);transition:all 0.3s}
+.blog-card:hover{transform:translateY(-8px);box-shadow:0 12px 32px rgba(0,0,0,0.12)}
+.blog-image{background:linear-gradient(135deg,#e6f7f3,#f0fff8);height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.blog-content{padding:1.5rem}
+.blog-date{color:#666;font-size:0.85rem;margin-bottom:0.5rem}
+.blog-title{color:#0a7a5c;font-size:1.2rem;font-weight:700;margin-bottom:0.5rem}
+.blog-excerpt{color:#666;font-size:0.95rem;line-height:1.6;margin-bottom:1rem}
+.blog-tag{display:inline-block;background:#e6f7f3;color:#0a7a5c;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.75rem;font-weight:600;margin-right:0.5rem}
+.read-btn{color:#0a7a5c;text-decoration:none;font-weight:600;transition:all 0.3s}
+.read-btn:hover{color:#00a882}
+footer{background:#0f1419;color:#aaa;padding:2rem;text-align:center;margin-top:3rem}
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-logo">🌍 ECOLESSON</div>
+<div>
+<a href="index.html">Главная</a>
+<a href="lessons.html">Уроки</a>
+<a href="dashboard.html">Прогресс</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>📰 Блог и новости</h1>
+
+<div class="hero">
+<h2>Последние новости экологии</h2>
+<p>Узнавайте о научных открытиях, инициативах по охране природы и вдохновляющих историях</p>
+</div>
+
+<div class="blog-grid">
+<div class="blog-card">
+<div class="blog-image">🌍</div>
+<div class="blog-content">
+<div class="blog-date">6 декабря, 2024</div>
+<div class="blog-title">Спасение саигаков в Казахстане</div>
+<div class="blog-excerpt">Новая программа восстановления популяции сайгаков показала обнадёживающие результаты. За последний год численность увеличилась на 15%.</div>
+<div style="margin-bottom:1rem">
+<span class="blog-tag">Казахстан</span>
+<span class="blog-tag">Охрана</span>
+</div>
+<a class="read-btn" href="#">Читать полностью →</a>
+</div>
+</div>
+
+<div class="blog-card">
+<div class="blog-image">❄️</div>
+<div class="blog-content">
+<div class="blog-date">5 декабря, 2024</div>
+<div class="blog-title">Снежные барсы: новая статья</div>
+<div class="blog-excerpt">Исследователи обнаружили неизвестную популяцию ilbis в горах Тянь-Шаня. Находка может переопределить стратегию сохранения вида.</div>
+<div style="margin-bottom:1rem">
+<span class="blog-tag">Биология</span>
+<span class="blog-tag">Открытия</span>
+</div>
+<a class="read-btn" href="#">Читать полностью →</a>
+</div>
+</div>
+
+<div class="blog-card">
+<div class="blog-image">🌳</div>
+<div class="blog-content">
+<div class="blog-date">4 декабря, 2024</div>
+<div class="blog-title">Восстановление экосистем Аксум-Джабаглы</div>
+<div class="blog-excerpt">Проект по восстановлению экосистемы национального природного парка достиг промежуточных целей. Высажено 50 тысяч деревьев.</div>
+<div style="margin-bottom:1rem">
+<span class="blog-tag">Заповедники</span>
+<span class="blog-tag">Экология</span>
+</div>
+<a class="read-btn" href="#">Читать полностью →</a>
+</div>
+</div>
+
+<div class="blog-card">
+<div class="blog-image">🦅</div>
+<div class="blog-content">
+<div class="blog-date">3 декабря, 2024</div>
+<div class="blog-title">Беркуты возвращаются</div>
+<div class="blog-excerpt">Благодаря программам охраны и борьбе с браконьерством, популяция золотых орлов на территории Казахстана увеличивается.</div>
+<div style="margin-bottom:1rem">
+<span class="blog-tag">Птицы</span>
+<span class="blog-tag">Успех</span>
+</div>
+<a class="read-btn" href="#">Читать полностью →</a>
+</div>
+</div>
+
+<div class="blog-card">
+<div class="blog-image">🌊</div>
+<div class="blog-content">
+<div class="blog-date">2 декабря, 2024</div>
+<div class="blog-title">Загрязнение пластиком: новое исследование</div>
+<div class="blog-excerpt">Ученые выяснили, что микропластик проникает глубже в экосистемы, чем считалось ранее. Это требует новых мер по очистке.</div>
+<div style="margin-bottom:1rem">
+<span class="blog-tag">Загрязнение</span>
+<span class="blog-tag">Исследования</span>
+</div>
+<a class="read-btn" href="#">Читать полностью →</a>
+</div>
+</div>
+
+<div class="blog-card">
+<div class="blog-image">♻️</div>
+<div class="blog-content">
+<div class="blog-date">1 декабря, 2024</div>
+<div class="blog-title">Устойчивое развитие: практический гайд</div>
+<div class="blog-excerpt">Как каждый из нас может внести вклад в охрану окружающей среды. Семь простых шагов к экологичному образу жизни.</div>
+<div style="margin-bottom:1rem">
+<span class="blog-tag">Практика</span>
+<span class="blog-tag">Образование</span>
+</div>
+<a class="read-btn" href="#">Читать полностью →</a>
+</div>
+</div>
+</div>
+</div>
+
+<footer>© 2024 ECOLESSON — Платформа экологического образования</footer>
+
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
